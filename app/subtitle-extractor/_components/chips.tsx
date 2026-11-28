@@ -1,6 +1,11 @@
 "use client";
 
+import { ChevronDownIcon, ChevronUpIcon, TriangleAlertIcon } from "lucide-react";
 import { useState } from "react";
+
+import { Button } from "@/app/_components/ui/button";
+import { cn } from "@/app/_lib/utils";
+
 import type { Dropped, UnknownColor } from "../_lib/rules";
 
 /** 펼칠 수 있는 상세 둘. 한 번에 하나만 열린다 */
@@ -39,11 +44,12 @@ export function Chips({
   }
 
   return (
-    <div className="shrink-0 border-b border-neutral-200 px-6 py-2 text-sm">
+    <div className="shrink-0 border-b border-border px-6 py-2 text-sm">
       <div className="flex flex-wrap items-center gap-2">
         {unknownColors.length > 0 && (
           <Chip on={open === "unknown"} tone="amber" onClick={() => toggle("unknown")}>
-            ⚠ 모르는 색 {unknownColors.length}곳
+            <TriangleAlertIcon aria-hidden />
+            모르는 색 {unknownColors.length}곳
           </Chip>
         )}
         {dropped.length > 0 && (
@@ -51,7 +57,7 @@ export function Chips({
             자막에서 뺀 것 {dropped.length}개
           </Chip>
         )}
-        <span className="text-xs text-neutral-400">
+        <span className="text-xs text-muted-foreground">
           {open === "unknown"
             ? "빨강도 검정도 아닌 색입니다. 자막으로 쓰지 않았습니다"
             : open === "dropped"
@@ -68,21 +74,21 @@ export function Chips({
             <li key={i}>
               <button
                 onClick={() => onReveal(u.paragraph)}
-                className="flex w-full items-center gap-2 rounded-lg bg-amber-50 px-3 py-1.5 text-left ring-1 ring-amber-200 hover:ring-amber-500"
+                className="flex w-full items-center gap-2 rounded-lg bg-warning/5 px-3 py-1.5 text-left ring-1 ring-warning/25 hover:ring-warning"
               >
                 {/* 색값과 그 텍스트 둘 다 — 담당자가 목사님께 "이 부분 색이 다릅니다"라고
                     정확히 말할 수 있어야 한다 */}
                 <span
-                  className="h-4 w-4 shrink-0 rounded ring-1 ring-black/20"
+                  className="h-4 w-4 shrink-0 rounded ring-1 ring-foreground/20"
                   style={{ background: u.color }}
                 />
-                <span className="shrink-0 font-mono text-xs text-amber-900">{u.color}</span>
+                <span className="shrink-0 font-mono text-xs text-warning">{u.color}</span>
                 {/* 긴 조각은 줄여 담되 통째로는 잃지 않는다 — 원고에서 보기가 본길이고
                     `title`이 그 자리에서 읽는 샛길이다 */}
-                <span className="flex-1 truncate text-amber-900" title={u.text}>
+                <span className="flex-1 truncate text-foreground" title={u.text}>
                   {u.text}
                 </span>
-                <span className="shrink-0 text-xs text-amber-700">원고에서 보기 →</span>
+                <span className="shrink-0 text-xs text-warning">원고에서 보기 →</span>
               </button>
             </li>
           ))}
@@ -95,17 +101,17 @@ export function Chips({
             <li key={i}>
               <button
                 onClick={() => onReveal(d.paragraph)}
-                className="block w-full rounded-lg bg-neutral-50 px-3 py-1.5 text-left ring-1 ring-neutral-200 hover:ring-neutral-900"
+                className="block w-full rounded-lg bg-muted/50 px-3 py-1.5 text-left ring-1 ring-border hover:ring-primary"
               >
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="line-through decoration-neutral-400 decoration-2">
+                  <span className="line-through decoration-muted-foreground/60 decoration-2">
                     {d.fragment}
                   </span>
-                  <span className="shrink-0 text-xs text-neutral-500">원고에서 보기 →</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">원고에서 보기 →</span>
                 </span>
                 {/* 조각만으로는 왜 빠졌는지 알 수 없다 — 검은 글 사이에 섞여 있었다는 것은
                     문단을 봐야 보인다 */}
-                <span className="mt-0.5 line-clamp-2 text-xs text-neutral-400">{d.context}</span>
+                <span className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{d.context}</span>
               </button>
             </li>
           ))}
@@ -115,6 +121,10 @@ export function Chips({
   );
 }
 
+/**
+ * 칩 — 눌러서 상세를 펴고 접는 단추. `Badge`가 아니라 `Button`이다. `Badge`는 누를 수 없는
+ * 이름표라 펼침 상태(`aria-expanded`)와 초점 표시를 갖추지 않는다.
+ */
 function Chip({
   on,
   tone,
@@ -126,18 +136,24 @@ function Chip({
   onClick: () => void;
   children: React.ReactNode;
 }) {
-  const amber = tone === "amber";
+  const Chevron = on ? ChevronUpIcon : ChevronDownIcon;
   return (
-    <button
+    <Button
+      variant="outline"
+      size="sm"
       onClick={onClick}
-      className={`rounded-full px-3 py-1 font-medium ring-1 transition ${
-        amber
-          ? "bg-amber-100 text-amber-900 ring-amber-300 hover:bg-amber-200"
-          : "bg-neutral-100 text-neutral-700 ring-neutral-300 hover:bg-neutral-200"
-      } ${on ? "ring-2 ring-offset-1" : ""}`}
+      aria-expanded={on}
+      className={cn(
+        "h-auto rounded-full px-3 py-1 text-sm",
+        tone === "amber"
+          ? "border-warning/30 bg-warning/10 text-warning hover:bg-warning/20 hover:text-warning aria-expanded:bg-warning/10 aria-expanded:text-warning"
+          : "bg-muted text-foreground hover:bg-secondary",
+        on && "ring-2 ring-offset-1",
+        on && (tone === "amber" ? "ring-warning/40" : "ring-ring"),
+      )}
     >
       {children}
-      <span className="ml-1.5 text-xs opacity-60">{on ? "▲" : "▼"}</span>
-    </button>
+      <Chevron className="opacity-60" aria-hidden />
+    </Button>
   );
 }
