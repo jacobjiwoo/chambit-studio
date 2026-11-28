@@ -1,7 +1,7 @@
 # 05: 방송 시스템 문서 옮기기
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01
 
 ## 무엇을 하나
