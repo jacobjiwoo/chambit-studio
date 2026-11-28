@@ -1,4 +1,7 @@
 import type { MouseEvent } from "react";
+import { PaletteIcon, PencilIcon } from "lucide-react";
+
+import { Button } from "@/app/_components/ui/button";
 
 import { backgroundName, type Background } from "../_lib/background";
 import { countUsedSlides } from "../_lib/plan";
@@ -39,33 +42,49 @@ export function SongCard({
 
   return (
     // 카드 클릭은 "슬라이드 편집" 버튼과 같은 일을 하는 지름길이다. 키보드는 그 버튼을 쓴다
-    <article onClick={openFromCard}>
-      <header>
-        <span>{order + 1}</span>
-        <h3>{song.title}</h3>
-        <p>
-          {used}장 사용 · {excludedCount > 0 ? `${excludedCount}장 제외` : "전체"} · {total}장 중
-        </p>
-        <button
-          type="button"
-          onClick={onOpenSongBackground}
-          title={hasSongBackground ? `곡별 배경: ${backgroundName(background)}` : "곡별 배경 지정"}
-        >
-          {hasSongBackground && (
-            <span
-              aria-hidden
-              style={{ ...backgroundStyle(background), display: "inline-block", width: 16, height: 16 }}
-            />
-          )}
-          {hasSongBackground ? `곡별 배경: ${backgroundName(background)}` : "곡별 배경"}
-        </button>
-        <button type="button" onClick={onOpenSlideEditor}>
-          슬라이드 편집
-        </button>
+    <article
+      onClick={openFromCard}
+      className="cursor-pointer space-y-3 rounded-xl border border-border bg-card p-4 text-card-foreground transition-colors hover:border-ring"
+    >
+      <header className="flex flex-wrap items-start gap-3">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground tabular-nums">
+          {order + 1}
+        </span>
+        <div className="min-w-0 flex-1 basis-48">
+          <h3 className="font-medium break-keep">{song.title}</h3>
+          <p className="text-sm text-muted-foreground">
+            {used}장 사용 · {excludedCount > 0 ? `${excludedCount}장 제외` : "전체"} · {total}장 중
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant={hasSongBackground ? "secondary" : "outline"}
+            size="sm"
+            onClick={onOpenSongBackground}
+            title={hasSongBackground ? `곡별 배경: ${backgroundName(background)}` : "곡별 배경 지정"}
+          >
+            {hasSongBackground ? (
+              <span
+                aria-hidden
+                className="inline-block size-3.5 rounded-sm ring-1 ring-border"
+                // 곡별 배경은 PPT 내용의 색이라 토큰이 아니다
+                style={backgroundStyle(background)}
+              />
+            ) : (
+              <PaletteIcon aria-hidden />
+            )}
+            {hasSongBackground ? `곡별 배경: ${backgroundName(background)}` : "곡별 배경"}
+          </Button>
+          <Button type="button" variant="outline" size="sm" onClick={onOpenSlideEditor}>
+            <PencilIcon aria-hidden />
+            슬라이드 편집
+          </Button>
+        </div>
       </header>
-      <ol data-thumbs="" style={{ display: "flex", overflowX: "auto", listStyle: "none", padding: 0 }}>
+      <ol data-thumbs="" className="flex cursor-default gap-2 overflow-x-auto pb-1">
         {song.slides.map((slide) => (
-          <li key={slide.index}>
+          <li key={slide.index} className="shrink-0">
             <SlideThumb
               slide={slide}
               background={background}

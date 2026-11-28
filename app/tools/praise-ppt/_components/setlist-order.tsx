@@ -17,6 +17,11 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { GripVerticalIcon } from "lucide-react";
+
+import { Button, buttonVariants } from "@/app/_components/ui/button";
+import { cn } from "@/app/_lib/utils";
+
 import { countUsedSlides } from "../_lib/plan";
 import type { Setlist, SetlistEntry } from "../_lib/setlist";
 import type { FindSong, Song } from "../_lib/song";
@@ -77,11 +82,15 @@ export function SetlistOrder({ setlist, findSong, onRemove, onMove }: SetlistOrd
   };
 
   return (
-    <section>
-      <h2>셋리스트 순서</h2>
-      <p>{rows.length}곡</p>
+    <section className="space-y-3">
+      <div className="flex items-baseline gap-2">
+        <h2 className="font-semibold">셋리스트 순서</h2>
+        <p className="text-sm text-muted-foreground">{rows.length}곡</p>
+      </div>
       {rows.length === 0 ? (
-        <p>아직 담긴 곡이 없어요. 곡을 검색해 담아 보세요.</p>
+        <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
+          아직 담긴 곡이 없어요. 곡을 검색해 담아 보세요.
+        </p>
       ) : (
         <DndContext
           sensors={sensors}
@@ -94,7 +103,7 @@ export function SetlistOrder({ setlist, findSong, onRemove, onMove }: SetlistOrd
             items={rows.map(({ entry }) => entry.songId)}
             strategy={verticalListSortingStrategy}
           >
-            <ol>
+            <ol className="space-y-2">
               {rows.map(({ entry, song }, index) => (
                 <SetlistOrderItem
                   key={entry.songId}
@@ -121,19 +130,46 @@ type SetlistOrderItemProps = {
 };
 
 function SetlistOrderItem({ order, song, entry, onRemove }: SetlistOrderItemProps) {
-  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: entry.songId,
   });
 
   return (
-    <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }}>
-      <button type="button" aria-label={`${song.title} 순서 바꾸기`} {...attributes} {...listeners}>
-        ⠿
-      </button>{" "}
-      {order}. {song.title} — {countUsedSlides(song, entry)}장 사용{" "}
-      <button type="button" aria-label={`${song.title} 빼기`} onClick={onRemove}>
-        빼기
+    <li
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      className={cn(
+        "flex items-center gap-2 rounded-lg border border-border bg-card py-1.5 pr-2 pl-1 text-sm text-card-foreground",
+        isDragging && "relative z-10 border-ring shadow-lg ring-3 ring-ring/30",
+      )}
+    >
+      {/* dnd-kit의 listeners·attributes를 그대로 받도록 네이티브 button에 모양만 입힌다 */}
+      <button
+        type="button"
+        aria-label={`${song.title} 순서 바꾸기`}
+        className={cn(
+          buttonVariants({ variant: "ghost", size: "icon-sm" }),
+          "cursor-grab text-muted-foreground active:cursor-grabbing",
+        )}
+        {...attributes}
+        {...listeners}
+      >
+        <GripVerticalIcon aria-hidden />
       </button>
+      <span className="min-w-0 flex-1">
+        <span className="tabular-nums">{order}.</span>{" "}
+        <span className="break-keep">{song.title}</span>
+        <span className="text-muted-foreground"> — {countUsedSlides(song, entry)}장 사용</span>
+      </span>
+      <Button
+        type="button"
+        variant="ghost"
+        size="xs"
+        aria-label={`${song.title} 빼기`}
+        onClick={onRemove}
+      >
+        빼기
+      </Button>
     </li>
   );
 }
