@@ -1,7 +1,7 @@
 # 01: 기반 — shadcn·토큰·폰트와 사이트 틀
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: —
 
 ## 무엇을 하나
@@ -33,3 +33,16 @@ Blocked by: —
 - `app/_components`(`ui/`와 `callout.tsx` 빼고)와 `app/page.tsx`에 `neutral-*`·`amber-*`·`red-*`·`blue-*` 유틸리티가 없다.
 - OS를 다크 모드로 바꿔도 사이트는 라이트로 나온다.
 - `pnpm lint && pnpm typecheck && pnpm test`, `pnpm build`가 통과한다. CI의 `Repository structure` step도 통과한다.
+
+## Comments
+
+### 2026-11-29 구현 메모 (02–05가 볼 것)
+
+- `shadcn init -b base -p nova`로 초기화했다. `components.json`의 style은 `base-nova`다.
+- 컴포넌트는 `@/app/_components/ui/{button,dialog,input,sheet,badge,alert}`에서 import한다. Base UI라 `asChild`가 없고 `render` prop을 쓴다.
+- `cn`은 `cn` 패키지에서 온다. `app/_lib/utils.ts`는 다시 내보내기만 한다.
+- 더한 토큰: `--warning`(amber-700), `--warning-foreground`(amber-50), `--link`(blue-700). 유틸리티는 `text-warning`, `bg-warning/10`, `text-link`다. 나머지는 shadcn neutral 표준 토큰, `--radius`는 0.625rem이다.
+- `globals.css`의 `@custom-variant dark (&:is(.dark *))`는 일부러 남겼다. 지우면 생성 컴포넌트의 `dark:`가 OS 다크 모드에서 켜진다.
+- lint 예외는 필요 없었다.
+- `signal-flow.css`와 `anatomy/iso.css`에 `prefers-color-scheme: dark` 블록이 남아 OS 다크 모드에서 그림 안쪽만 어두워진다. 제외 영역이라 05에서 다룰지 정한다.
+- 사람이 볼 것: Mac에서 한글이 Apple SD Gothic Neo로 나오는지, 데스크톱 헤더·푸터의 전체 모양.
