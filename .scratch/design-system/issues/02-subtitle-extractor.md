@@ -1,7 +1,7 @@
 # 02: 자막 추출기 옮기기
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01
 
 ## 무엇을 하나
