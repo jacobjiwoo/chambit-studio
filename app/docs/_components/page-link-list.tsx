@@ -8,7 +8,7 @@ export function PageLinkList({ links }: { links: PageLink[] }) {
     <ul className="mt-4 list-disc space-y-1 pl-6">
       {links.map((link) => (
         <li key={link.href}>
-          <Link href={link.href} className="text-blue-700 underline">
+          <Link href={link.href} className="text-link underline">
             {link.title}
           </Link>
         </li>

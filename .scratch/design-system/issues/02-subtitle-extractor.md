@@ -1,7 +1,7 @@
 # 02: 자막 추출기 옮기기
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01
 
 ## 무엇을 하나
@@ -24,3 +24,20 @@ Blocked by: 01
 - `app/subtitle-extractor/_components/`에 `neutral-*`·`amber-*`·`red-*`·`blue-*` 유틸리티가 없다.
 - `fixtures/`의 원고로 정상, 거부, 빈 결과 화면을 하나씩 열어 01 전후를 나란히 보고 사람이 확인한다. 안내 문구와 다음 행동이 그대로 보인다.
 - `pnpm lint && pnpm typecheck && pnpm test`가 통과한다.
+
+## Comments
+
+### 2026-11-29 구현 메모
+
+- 더 받을 컴포넌트·토큰은 없었다. `Button`, `buttonVariants`, `Dialog`와 01의 토큰으로 다 맞췄다.
+- `chips.tsx`의 칩은 `Badge`가 아니라 `Button`(`variant="outline" size="sm"`)에 톤 색을 입혔다. 칩은 눌러서 상세를 펴고 접는 단추라 `aria-expanded`와 초점 표시가 필요한데, `Badge`는 누를 수 없는 이름표다.
+- `preview-modal.tsx`는 `Dialog`로 바꿨다. 브라우저에서 확인한 것: Esc·바깥 누르기·닫기 단추로 닫힌다. 안을 누르거나 원문을 드래그하다 바깥에서 손을 떼도 닫히지 않는다(전 코드는 이때 click이 공통 조상인 바깥 막에 떨어져 닫혔을 것이다. 눈으로 확인하지는 않았다). 열면 초점이 닫기 단추로 가고, 닫으면 `미리보기`로 돌아온다. 열려 있는 동안 페이지 스크롤이 잠긴다. 전에는 초점 이동과 스크롤 잠금이 없었다. Tab으로 모달 안을 도는지(초점 가두기)는 자동화 브라우저에서 결과가 갈려 확인하지 못했다. 사람이 본다.
+- 자동 테스트는 더하지 않았다. 대화상자 동작을 보려면 DOM 환경(jsdom 또는 happy-dom, Testing Library)과 `@/` 별칭을 푸는 vitest 설정이 필요하다. 둘 다 공유 파일(`package.json`, 루트 설정)이라 이 티켓에서 건드리지 않았다. 컴포넌트 테스트를 둘지는 integration branch에서 정한다.
+- 원고·자막 패널에서 고른 장의 강조(`bg-red-50 ring-red-300`, `border-red-400`)는 `destructive` 토큰으로 옮겼다. 원래 모양을 지키려고 그랬는데, 정상 화면에 danger 색이 도는 셈이다. "정상은 무색"에 맞추려면 `ring`·`primary` 같은 무채색 강조로 바꿀지 사람이 정한다.
+- 모르는 색 물결 밑줄(`decoration-orange-500`)은 `decoration-warning`(amber-700)이 됐다. 조금 어두운 주황이다.
+- 이모지·글리프(📄 ✕ 🔍 ⚠ ⤓ ▲▼)는 `lucide-react` 아이콘으로 바꿨다.
+- `follow.ts`의 노란 깜빡임(`#fef08a`)은 Web Animations 키프레임의 hex 값이라 그대로 뒀다. 원고 표기 셋과 겹치지 않는 "부름" 색이라 토큰에 대응하는 것이 없다.
+
+### 2026-11-29 옮기다 찾은 동작 문제 (고치지 않음)
+
+- 두 패널의 sticky 제목(`원고`, `자막 N장`)이 스크롤하지 않은 상태에서도 첫 줄 윗부분을 20px쯤 가린다. `-mt-5 pt-5`로 패널 padding을 덮으려는 의도인데, Chrome에서 sticky 요소가 패널 padding 안쪽(`top: 0` = padding 끝)에 붙어 제자리보다 20px 아래로 내려온다. 01 전 코드에서도 같다. 색과 상관없어 따로 다룬다.

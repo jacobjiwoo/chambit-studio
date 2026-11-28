@@ -1,4 +1,4 @@
-/* 장비 그림 모아 보기. 색은 anatomy 토큰을 따른다 */
+/* 장비 그림 모아 보기. 카드 틀은 `Button`이 정하고, 여기는 격자와 썸네일만 정한다. 썸네일 색은 anatomy 토큰을 따른다 */
 
 .gallery-grid {
   display: grid;
@@ -11,24 +11,6 @@
 }
 .gallery-grid > li { margin: 0; padding: 0; }
 
-.gallery-card {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: 100%;
-  height: 100%;
-  padding: 12px;
-  border: 0;
-  background: var(--anatomy-page);
-  color: var(--anatomy-text);
-  box-shadow: 0 0 0 1px var(--anatomy-lo);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.gallery-card:hover { box-shadow: 0 0 0 1.5px var(--anatomy-lit); }
-.gallery-card:focus-visible { outline: 2px solid var(--anatomy-lit); outline-offset: 2px; }
-
 .gallery-art {
   display: grid;
   place-items: center;
@@ -39,6 +21,3 @@
 .gallery-art .iso-svg { max-height: 100%; }
 .gallery-wait { color: var(--anatomy-muted); font-size: 12px; }
 
-.gallery-name { color: var(--anatomy-strong); font-size: 14px; font-weight: 600; }
-.gallery-model { color: var(--anatomy-muted); font-family: var(--anatomy-mono); font-size: 12px; }
-.gallery-also { color: var(--anatomy-muted); font-size: 12px; }

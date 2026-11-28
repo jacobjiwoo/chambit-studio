@@ -1,5 +1,9 @@
 "use client";
 
+import { SearchIcon, XIcon, type LucideIcon } from "lucide-react";
+
+import { Button } from "@/app/_components/ui/button";
+
 import type { Guidance, Tone } from "../_lib/guidance";
 import { TitleBar } from "./header";
 
@@ -8,21 +12,26 @@ import { TitleBar } from "./header";
  *
  * 빨강은 고쳐야 할 일이라 아이콘부터 테두리까지 물들이고, 노랑은 확인할 일이라 한 톤 낮다.
  * 잘 돌아가는 날의 결과 화면은 아예 색이 없다(`result.tsx`) — 셋이 색으로 갈린다.
+ * 톤 이름은 도메인 말 그대로 두고, 화면 색은 토큰에서 온다(`red → destructive`,
+ * `amber → warning`).
  */
-const TONE: Record<Tone, Record<"icon" | "badge" | "title" | "card" | "next", string>> = {
+const TONE: Record<
+  Tone,
+  { icon: LucideIcon } & Record<"badge" | "title" | "card" | "next", string>
+> = {
   red: {
-    icon: "✕",
-    badge: "bg-red-100 text-red-700",
-    title: "text-red-900",
-    card: "border-red-200",
-    next: "border-red-200 bg-red-50 text-red-900",
+    icon: XIcon,
+    badge: "bg-destructive/10 text-destructive",
+    title: "text-destructive",
+    card: "border-destructive/30",
+    next: "border-destructive/30 bg-destructive/5 text-destructive",
   },
   amber: {
-    icon: "🔍",
-    badge: "bg-amber-100 text-amber-700",
-    title: "text-amber-900",
-    card: "border-amber-200",
-    next: "border-amber-200 bg-amber-50 text-amber-900",
+    icon: SearchIcon,
+    badge: "bg-warning/10 text-warning",
+    title: "text-warning",
+    card: "border-warning/30",
+    next: "border-warning/30 bg-warning/5 text-warning",
   },
 };
 
@@ -46,20 +55,21 @@ export function Notice({
   onBack: () => void;
 }) {
   const tone = TONE[guidance.tone];
+  const Icon = tone.icon;
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col bg-white">
+    <div className="flex h-[calc(100vh-4rem)] flex-col bg-background">
       <TitleBar />
       <div className="flex flex-1 items-center justify-center overflow-y-auto px-6 py-10">
-        <div className={`max-w-lg rounded-2xl border ${tone.card} p-8 shadow-sm`}>
+        <div className={`max-w-lg rounded-2xl border bg-card text-card-foreground ${tone.card} p-8 shadow-sm`}>
           <div
-            className={`flex size-11 items-center justify-center rounded-full text-xl ${tone.badge}`}
+            className={`flex size-11 items-center justify-center rounded-full ${tone.badge}`}
           >
-            {tone.icon}
+            <Icon className="size-5" aria-hidden />
           </div>
 
           <h2 className={`mt-5 text-xl font-bold ${tone.title}`}>{guidance.title}</h2>
-          <p className="mt-2 leading-relaxed text-neutral-600">{guidance.body}</p>
+          <p className="mt-2 leading-relaxed text-muted-foreground">{guidance.body}</p>
 
           <p className={`mt-5 rounded-xl border px-4 py-3 leading-relaxed ${tone.next}`}>
             <b className="mr-1.5">다음 할 일</b>
@@ -67,15 +77,12 @@ export function Notice({
           </p>
 
           {/* 원고 여러 편을 연달아 처리하다 보면 어느 파일이 막힌 건지 헷갈린다 */}
-          <p className="mt-5 truncate font-mono text-xs text-neutral-400">{file}</p>
+          <p className="mt-5 truncate font-mono text-xs text-muted-foreground">{file}</p>
 
           {/* 거부든 빈 결과든 여기서 다시 올릴 수 있다 — 새로고침이 필요 없다 */}
-          <button
-            onClick={onBack}
-            className="mt-2 w-full rounded-xl bg-neutral-900 px-6 py-3 font-bold text-white transition hover:bg-neutral-700"
-          >
+          <Button size="lg" onClick={onBack} className="mt-2 h-11 w-full text-base font-bold">
             다른 파일 올리기
-          </button>
+          </Button>
         </div>
       </div>
     </div>

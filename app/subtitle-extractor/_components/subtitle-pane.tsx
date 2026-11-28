@@ -25,8 +25,8 @@ export function SubtitlePane({
   const active = picked?.subtitle ?? null;
 
   return (
-    <div className="min-h-0 overflow-y-auto bg-neutral-50 px-6 py-5">
-      <p className="sticky top-0 -mt-5 bg-neutral-50 pt-5 pb-2 text-xs font-semibold tracking-wide text-neutral-400">
+    <div className="min-h-0 overflow-y-auto bg-muted px-6 py-5">
+      <p className="sticky top-0 -mt-5 bg-muted pt-5 pb-2 text-xs font-semibold tracking-wide text-muted-foreground">
         자막 {subtitles.length}장
       </p>
       <ol className="space-y-2">
@@ -42,7 +42,7 @@ export function SubtitlePane({
         ))}
       </ol>
       {/* 앱에서 못 고치는 것이 고장이 아니라 설계임을 여기서 말한다 */}
-      <p className="mt-4 pb-4 text-center text-sm text-neutral-500">
+      <p className="mt-4 pb-4 text-center text-sm text-muted-foreground">
         고칠 곳이 있으면 원고를 고친 뒤 다시 올려 주세요.
       </p>
     </div>
@@ -70,15 +70,15 @@ const Card = memo(function Card({
         onClick={() => onSelect(subtitle)}
         className={`flex w-full gap-3 rounded-xl border p-3 text-left transition ${
           active
-            ? "border-red-400 bg-white ring-2 ring-red-200"
-            : "border-neutral-200 bg-white hover:border-neutral-300"
+            ? "border-destructive/60 bg-card ring-2 ring-destructive/20"
+            : "border-border bg-card hover:border-ring/60"
         }`}
       >
-        <span className="w-6 shrink-0 pt-0.5 text-right font-mono text-sm text-neutral-400 tabular-nums">
+        <span className="w-6 shrink-0 pt-0.5 text-right font-mono text-sm text-muted-foreground tabular-nums">
           {subtitle}
         </span>
         <span className="flex-1 text-sm leading-relaxed whitespace-pre-wrap">{text}</span>
-        <span className="shrink-0 font-mono text-xs text-neutral-300 tabular-nums">
+        <span className="shrink-0 font-mono text-xs text-muted-foreground/60 tabular-nums">
           {charCount(text)}
         </span>
       </button>
