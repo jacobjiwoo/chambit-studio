@@ -83,7 +83,7 @@ export function Result({
   const download = () => downloadNabiTxt(texts, name);
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col bg-white">
+    <div className="flex h-[calc(100vh-4rem)] flex-col bg-background">
       <Header
         filename={filename}
         count={subtitles.length}
@@ -97,19 +97,18 @@ export function Result({
 
       {/* 행을 `minmax(0,1fr)`로 못 박는다 — 암묵 행은 내용 높이로 커지므로, 문단 100개짜리
           원고가 들어오면 두 패널이 각자 스크롤하는 대신 화면 전체가 길어진다 */}
-      <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)] divide-x divide-neutral-200">
+      <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)] divide-x divide-border">
         <ScriptPane lines={script} picked={picked} revealed={revealed} onSelect={fromScript} />
         <SubtitlePane subtitles={subtitles} picked={picked} onSelect={fromSubtitle} />
       </div>
 
-      {previewing && (
-        <PreviewModal
-          name={name}
-          subtitles={texts}
-          onDownload={download}
-          onClose={() => setPreviewing(false)}
-        />
-      )}
+      <PreviewModal
+        open={previewing}
+        name={name}
+        subtitles={texts}
+        onDownload={download}
+        onClose={() => setPreviewing(false)}
+      />
     </div>
   );
 }
