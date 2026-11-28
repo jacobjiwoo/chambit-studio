@@ -1,7 +1,7 @@
 # 04: 문서 공통 틀·MDX 본문·NABI 매뉴얼 옮기기
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01
 
 ## 무엇을 하나
