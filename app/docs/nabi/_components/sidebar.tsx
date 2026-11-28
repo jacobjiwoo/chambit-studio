@@ -29,8 +29,8 @@ export function Sidebar({ nav }: { nav: ChapterNav[] }) {
               aria-current={pathname === chapter.href ? "page" : undefined}
               className={
                 pathname === chapter.href
-                  ? "font-semibold text-neutral-900"
-                  : "font-semibold text-neutral-500 hover:text-neutral-900"
+                  ? "font-semibold text-sidebar-foreground"
+                  : "font-semibold text-muted-foreground hover:text-sidebar-foreground"
               }
             >
               {chapter.title}
