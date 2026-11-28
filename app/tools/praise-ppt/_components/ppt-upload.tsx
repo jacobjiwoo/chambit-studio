@@ -1,6 +1,9 @@
 "use client";
 
 import { useRef, useState, type ChangeEvent } from "react";
+import { LoaderCircleIcon, UploadIcon } from "lucide-react";
+
+import { Button } from "@/app/_components/ui/button";
 
 import { extractSlides, isPptName, titleFromFileName } from "../_lib/extract-slides";
 import type { Slide } from "../_lib/song";
@@ -47,8 +50,8 @@ export function PptUpload({ onAddSong }: PptUploadProps) {
   }
 
   return (
-    <section>
-      <h2>PPT 올리기</h2>
+    <section className="space-y-3">
+      <h2 className="font-semibold">PPT 올리기</h2>
       <input
         ref={inputRef}
         type="file"
@@ -57,11 +60,26 @@ export function PptUpload({ onAddSong }: PptUploadProps) {
         disabled={extracting}
         hidden
       />
-      <button type="button" onClick={() => inputRef.current?.click()} disabled={extracting}>
+      <Button
+        type="button"
+        variant="outline"
+        className="w-full"
+        onClick={() => inputRef.current?.click()}
+        disabled={extracting}
+      >
+        {extracting ? (
+          <LoaderCircleIcon aria-hidden className="animate-spin" />
+        ) : (
+          <UploadIcon aria-hidden />
+        )}
         {extracting ? "PPT 추출 중…" : "PPT 파일 직접 올리기"}
-      </button>
-      {status.kind === "error" && <p role="alert">{status.message}</p>}
-      <p>
+      </Button>
+      {status.kind === "error" && (
+        <p role="alert" className="text-sm text-destructive">
+          {status.message}
+        </p>
+      )}
+      <p className="text-sm text-muted-foreground">
         라이브러리에 없는 곡은 PPT 파일을 직접 올려 셋리스트에 합칠 수 있어요. 새로고침 시
         사라져요.
       </p>
