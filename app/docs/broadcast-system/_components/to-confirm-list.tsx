@@ -43,7 +43,7 @@ export function ToConfirmList() {
                 {item.subjects.map((id, i) => (
                   <Fragment key={id}>
                     {i > 0 && " · "}
-                    <a className="text-blue-700 underline" href={`#${equipmentRowId(id)}`}>
+                    <a className="text-link underline" href={`#${equipmentRowId(id)}`}>
                       {id}
                     </a>
                   </Fragment>
@@ -51,7 +51,7 @@ export function ToConfirmList() {
                 : {item.connection && `${item.connection} — `}
                 {item.what}{" "}
                 <a
-                  className="text-sm whitespace-nowrap text-blue-700 underline"
+                  className="text-sm whitespace-nowrap text-link underline"
                   href={signalFlowHref(item.subjects[0])}
                 >
                   흐름도에서 보기
@@ -71,7 +71,7 @@ function Rank({ rank }: { rank: Priority }) {
   return (
     <span
       title={priorities[rank].title}
-      className="mr-1.5 inline-block rounded bg-neutral-800 px-1.5 align-[0.1em] text-xs leading-5 whitespace-nowrap text-white"
+      className="mr-1.5 inline-block rounded bg-primary px-1.5 align-[0.1em] text-xs leading-5 whitespace-nowrap text-primary-foreground"
     >
       {rank}
       {deferred && " 보류"}

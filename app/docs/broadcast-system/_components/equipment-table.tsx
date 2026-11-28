@@ -42,7 +42,7 @@ export function EquipmentTable({ part }: { part: Part }) {
         </thead>
         <tbody>
           {rows.map((e) => (
-            <tr key={e.id} id={equipmentRowId(e.id)} className="scroll-mt-6 target:bg-yellow-50">
+            <tr key={e.id} id={equipmentRowId(e.id)} className="scroll-mt-6 target:bg-warning/10">
               <Td>{e.aside ? `${e.id} (${e.aside})` : e.id}</Td>
               <Td>
                 <Text item={e} cell="model" text={e.model} />
@@ -82,14 +82,14 @@ export function equipmentRowId(id: string): string {
 
 function Th({ children }: { children: React.ReactNode }) {
   return (
-    <th className="border border-neutral-300 bg-neutral-100 px-3 py-2 text-left font-semibold">
+    <th className="border border-border bg-muted px-3 py-2 text-left font-semibold">
       {children}
     </th>
   );
 }
 
 function Td({ children }: { children: React.ReactNode }) {
-  return <td className="border border-neutral-300 px-3 py-2 align-top">{children}</td>;
+  return <td className="border border-border px-3 py-2 align-top">{children}</td>;
 }
 
 /** 글 뒤에 확인할 거리 배지를 붙인다. 둘 다 없으면 "—"다. */
