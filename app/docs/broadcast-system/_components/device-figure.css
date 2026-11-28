@@ -1,43 +1,9 @@
-/* 장비 생김새 dialog. 색은 모두 anatomy 토큰에서 가져와 밝은·어두운 테마를 함께 따른다 */
+/* 장비 생김새 dialog의 안쪽(`.iso` 본문). 겉 판·제목·닫기 단추는 `Dialog`가 정한다.
+   색은 모두 anatomy 토큰에서 가져온다 */
+.device-body { padding: 0 18px 20px; color: var(--anatomy-text); }
 
-.device-figure-button {
-  display: block;
-  margin-top: 4px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: 12.5px;
-  text-decoration: underline;
-  text-align: left;
-  white-space: nowrap;
-  cursor: pointer;
-}
+.device-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 12px; }
 
-.device-dialog {
-  width: min(1040px, calc(100vw - 24px));
-  max-width: none;
-  max-height: calc(100dvh - 24px);
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: var(--anatomy-page);
-  color: var(--anatomy-text);
-  box-shadow: 0 0 0 1px var(--anatomy-mid), 0 24px 60px -20px #0006;
-  overflow: auto;
-}
-.device-dialog::backdrop { background: #0008; }
-.device-body { padding: 16px 18px 20px; }
-
-.device-head,
-.device-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.device-title { margin: 0; color: var(--anatomy-strong); font-size: 16px; font-weight: 600; }
-.device-model { margin-left: 6px; color: var(--anatomy-muted); font-family: var(--anatomy-mono); font-size: 12px; font-weight: 400; }
-.device-bar { margin: 10px 0 12px; }
-
-.device-close,
 .device-zoom,
 .device-tab {
   min-height: 36px;
@@ -54,7 +20,6 @@
 .device-tab { min-width: 64px; }
 .device-tab[aria-selected="true"],
 .device-zoom[aria-pressed="true"] { color: var(--anatomy-strong); font-weight: 600; box-shadow: 0 0 0 1.5px var(--anatomy-lit); position: relative; }
-.device-close:focus-visible,
 .device-zoom:focus-visible,
 .device-tab:focus-visible,
 .device-spot:focus-visible { outline: 2px solid var(--anatomy-lit); outline-offset: 2px; }
@@ -100,8 +65,7 @@
 .device-caption { margin: 14px 0 0; color: var(--anatomy-muted); font-size: 13px; line-height: 1.55; }
 
 @media (max-width: 640px) {
-  .device-dialog { width: 100vw; max-height: 100dvh; height: 100dvh; }
-  .device-body { padding: 12px 12px 20px; }
+  .device-body { padding: 0 12px 20px; }
   .iso-plate.device-plate { padding: 36px 4px 36px; }
   /* 휴대폰 너비에서는 처음부터 조금 키워 두고, 옆으로 밀어 본다 */
   .device-stage .iso-svg { width: 150%; max-width: none; max-height: none; }
