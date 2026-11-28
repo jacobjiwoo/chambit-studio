@@ -3,9 +3,7 @@
 import { FileTextIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
-import { buttonVariants } from "@/app/_components/ui/button";
-import { cn } from "@/app/_lib/utils";
-
+import { bigButtonClass } from "./big-button";
 import { TitleBar } from "./header";
 
 /**
@@ -58,7 +56,7 @@ export function DropZone({ onFile }: { onFile: (file: File) => void }) {
             목사님께 받은 파일 그대로 올리시면 됩니다
           </span>
           {/* 드롭존 전체가 단추라 이것은 단추처럼 보이는 표시일 뿐이다 — 단추 안에 단추를 둘 수 없다 */}
-          <span className={cn(buttonVariants({ size: "lg" }), "mt-6 h-11 px-6 text-base font-bold")}>
+          <span className={bigButtonClass({ className: "mt-6" })}>
             파일 고르기
           </span>
           <span className="mt-6 text-xs text-muted-foreground">
