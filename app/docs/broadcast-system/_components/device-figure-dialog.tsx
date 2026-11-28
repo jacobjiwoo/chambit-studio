@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { Button } from "@/app/_components/ui/button";
-import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/app/_components/ui/dialog";
+import { Dialog, DialogClose, DialogContent } from "@/app/_components/ui/dialog";
 
 import type { Spot, ViewKey } from "../_lib/device-figure";
 import type { FigureSvgs } from "../_lib/device-figure-files";
@@ -42,7 +42,7 @@ const spotOf = (target: EventTarget | null) => (target instanceof Element ? (tar
  *
  * 그림 SVG는 페이지에 싣지 않고 처음 열 때 받는다. 이름 목록은 받는 동안에도 보인다.
  *
- * 겉 판, 제목, 닫기 단추는 사이트의 `Dialog`다. 그 안(`.iso` 아래)은 anatomy 시각 언어라 그대로 둔다.
+ * 겉 판과 닫기 단추는 사이트의 `Dialog`다. 그 안(`.iso` 아래)은 anatomy 시각 언어라 그대로 둔다.
  * 열면 초점은 겉 판에 두고, 닫으면 연 단추로 돌아간다.
  */
 export function DeviceFigureDialog({ figures }: { figures: DialogFigure[] }) {
@@ -139,9 +139,11 @@ export function DeviceFigureDialog({ figures }: { figures: DialogFigure[] }) {
         {figure && view ? (
           <>
             <header className="flex items-center justify-between gap-3 px-[18px] pt-4 max-sm:px-3 max-sm:pt-3">
-              <DialogTitle className="text-base font-semibold">
+              {/* 제목은 `DialogTitle`이 아니다. 그러면 Base UI가 `aria-labelledby`로 이 줄을 이름으로 삼아
+                  위의 `aria-label`("○○ 생김새")을 덮는다 */}
+              <p className="text-base font-semibold">
                 {figure.id} <span className="ml-1.5 font-mono text-xs font-normal text-muted-foreground">{figure.model}</span>
-              </DialogTitle>
+              </p>
               <DialogClose render={<Button variant="outline" />}>닫기</DialogClose>
             </header>
 
