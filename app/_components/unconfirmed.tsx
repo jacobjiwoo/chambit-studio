@@ -15,7 +15,7 @@ export function Unconfirmed({ children }: { children?: React.ReactNode }) {
     <span>
       {children}
       <span
-        className={`${children ? "ml-1 " : ""}inline-block rounded border border-neutral-300 bg-neutral-100 px-1.5 align-[0.1em] text-xs leading-5 whitespace-nowrap text-neutral-600`}
+        className={`${children ? "ml-1 " : ""}inline-block rounded border border-border bg-muted px-1.5 align-[0.1em] text-xs leading-5 whitespace-nowrap text-muted-foreground`}
       >
         확인 필요
       </span>
