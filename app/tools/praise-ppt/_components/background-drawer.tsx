@@ -4,7 +4,6 @@ import { ImageUpIcon, RotateCcwIcon } from "lucide-react";
 import { Button } from "@/app/_components/ui/button";
 import {
   Sheet,
-  SheetContent,
   SheetDescription,
   SheetFooter,
   SheetHeader,
@@ -14,6 +13,7 @@ import { cn } from "@/app/_lib/utils";
 
 import { backgroundName, COLOR_PRESETS, isColor, type Background } from "../_lib/background";
 import { backgroundStyle } from "./background-style";
+import { ClosableSheetContent } from "./closable";
 
 /**
  * 서랍이 어느 범위로 열렸나. 곡 범위면 곡 제목, 곡별 배경 유무, "글로벌로 되돌리기"(곡별 배경
@@ -68,7 +68,7 @@ export function BackgroundDrawer({ target, background, onChange, onClose }: Back
         if (!open) onClose();
       }}
     >
-      <SheetContent side="right" className="w-full gap-0 sm:max-w-md">
+      <ClosableSheetContent side="right" className="w-full gap-0 sm:max-w-md">
         <SheetHeader className="border-b border-border pr-12">
           <SheetTitle>{title}</SheetTitle>
           <SheetDescription>
@@ -144,7 +144,7 @@ export function BackgroundDrawer({ target, background, onChange, onClose }: Back
             </Button>
           </div>
         </SheetFooter>
-      </SheetContent>
+      </ClosableSheetContent>
     </Sheet>
   );
 }

@@ -1,7 +1,6 @@
 import { Button } from "@/app/_components/ui/button";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -12,6 +11,7 @@ import type { Background } from "../_lib/background";
 import { countUsedSlides } from "../_lib/plan";
 import { appliedBackground, type SetlistEntry } from "../_lib/setlist";
 import type { Song } from "../_lib/song";
+import { ClosableDialogContent } from "./closable";
 import { SlideThumb } from "./slide-thumb";
 
 /**
@@ -51,7 +51,7 @@ export function SlideEditor({
         if (!open) onClose();
       }}
     >
-      <DialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 p-0 sm:max-w-3xl">
+      <ClosableDialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 p-0 sm:max-w-3xl">
         <DialogHeader className="border-b border-border p-4 pr-12">
           <DialogTitle>{song.title}</DialogTitle>
           <DialogDescription>사용할 슬라이드를 골라주세요 · 전체 {total}장</DialogDescription>
@@ -99,7 +99,7 @@ export function SlideEditor({
             완료
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </ClosableDialogContent>
     </Dialog>
   );
 }

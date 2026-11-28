@@ -2,16 +2,11 @@ import { useState } from "react";
 import { DownloadIcon, LoaderCircleIcon } from "lucide-react";
 
 import { Button } from "@/app/_components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/app/_components/ui/dialog";
+import { Dialog, DialogFooter, DialogHeader, DialogTitle } from "@/app/_components/ui/dialog";
 
 import type { Plan } from "../_lib/plan";
 import { pptxFileName, writePptx } from "../_lib/pptx";
+import { ClosableDialogContent } from "./closable";
 
 /**
  * 만들기 버튼과 만들기 창(10). 창의 상태(진행 중·성공·실패)와 `.pptx` 쓰기 모듈은 10이 이
@@ -95,9 +90,9 @@ function BuildDialog({
       }}
       disablePointerDismissal={!closable}
     >
-      <DialogContent showCloseButton={closable} aria-busy={!closable}>
+      <ClosableDialogContent showCloseButton={closable} aria-busy={!closable}>
         {renderBody()}
-      </DialogContent>
+      </ClosableDialogContent>
     </Dialog>
   );
 
