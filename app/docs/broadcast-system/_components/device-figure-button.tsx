@@ -2,7 +2,7 @@
 
 import { Button } from "@/app/_components/ui/button";
 
-import { DEVICE_FIGURE_IDS, OPEN_DEVICE_FIGURE } from "../_lib/device-figure-ids";
+import { DEVICE_FIGURE_IDS, openDeviceFigure } from "../_lib/device-figure-ids";
 
 /**
  * "생김새 보기" 버튼. 그 장비의 생김새 그림이 있을 때만 나온다. 같은 페이지의 `DeviceFigureHost`가
@@ -13,7 +13,7 @@ import { DEVICE_FIGURE_IDS, OPEN_DEVICE_FIGURE } from "../_lib/device-figure-ids
  */
 export function DeviceFigureButton({ id, className }: { id: string; className?: string }) {
   if (!DEVICE_FIGURE_IDS.includes(id)) return null;
-  const open = () => window.dispatchEvent(new CustomEvent(OPEN_DEVICE_FIGURE, { detail: id }));
+  const open = () => openDeviceFigure(id);
   if (className) {
     return (
       <button type="button" className={className} onClick={open}>

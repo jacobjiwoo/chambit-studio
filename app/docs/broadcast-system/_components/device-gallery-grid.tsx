@@ -6,7 +6,7 @@ import { Button } from "@/app/_components/ui/button";
 
 import type { ViewKey } from "../_lib/device-figure";
 import type { FigureSvgs } from "../_lib/device-figure-files";
-import { OPEN_DEVICE_FIGURE } from "../_lib/device-figure-ids";
+import { openDeviceFigure } from "../_lib/device-figure-ids";
 
 export interface GalleryItem {
   id: string;
@@ -52,7 +52,7 @@ function GalleryCard({ item }: { item: GalleryItem }) {
         type="button"
         variant="outline"
         className="h-full w-full flex-col items-stretch justify-start gap-0.5 p-3 text-left font-normal whitespace-normal"
-        onClick={() => window.dispatchEvent(new CustomEvent(OPEN_DEVICE_FIGURE, { detail: item.id }))}
+        onClick={() => openDeviceFigure(item.id)}
       >
         <span className="gallery-art" aria-busy={svg === null && !failed}>
           {svg !== null ? (
