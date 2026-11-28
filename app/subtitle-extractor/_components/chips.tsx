@@ -47,13 +47,13 @@ export function Chips({
     <div className="shrink-0 border-b border-border px-6 py-2 text-sm">
       <div className="flex flex-wrap items-center gap-2">
         {unknownColors.length > 0 && (
-          <Chip on={open === "unknown"} tone="amber" onClick={() => toggle("unknown")}>
+          <Chip on={open === "unknown"} tone="warning" onClick={() => toggle("unknown")}>
             <TriangleAlertIcon aria-hidden />
             모르는 색 {unknownColors.length}곳
           </Chip>
         )}
         {dropped.length > 0 && (
-          <Chip on={open === "dropped"} tone="neutral" onClick={() => toggle("dropped")}>
+          <Chip on={open === "dropped"} tone="muted" onClick={() => toggle("dropped")}>
             자막에서 뺀 것 {dropped.length}개
           </Chip>
         )}
@@ -122,6 +122,21 @@ export function Chips({
 }
 
 /**
+ * 칩의 톤. 모르는 색은 확인할 일이라 `warning`, 뺀 것은 알려 두기만 하면 되니 `muted`다.
+ * `base`는 늘, `on`은 펼쳤을 때 입는다.
+ */
+const TONE = {
+  warning: {
+    base: "border-warning/30 bg-warning/10 text-warning hover:bg-warning/20 hover:text-warning aria-expanded:bg-warning/10 aria-expanded:text-warning",
+    on: "ring-warning/40",
+  },
+  muted: {
+    base: "bg-muted text-foreground hover:bg-secondary",
+    on: "ring-ring",
+  },
+} as const;
+
+/**
  * 칩 — 눌러서 상세를 펴고 접는 단추. `Badge`가 아니라 `Button`이다. `Badge`는 누를 수 없는
  * 이름표라 펼침 상태(`aria-expanded`)와 초점 표시를 갖추지 않는다.
  */
@@ -132,7 +147,7 @@ function Chip({
   children,
 }: {
   on: boolean;
-  tone: "amber" | "neutral";
+  tone: keyof typeof TONE;
   onClick: () => void;
   children: React.ReactNode;
 }) {
@@ -145,11 +160,8 @@ function Chip({
       aria-expanded={on}
       className={cn(
         "h-auto rounded-full px-3 py-1 text-sm",
-        tone === "amber"
-          ? "border-warning/30 bg-warning/10 text-warning hover:bg-warning/20 hover:text-warning aria-expanded:bg-warning/10 aria-expanded:text-warning"
-          : "bg-muted text-foreground hover:bg-secondary",
-        on && "ring-2 ring-offset-1",
-        on && (tone === "amber" ? "ring-warning/40" : "ring-ring"),
+        TONE[tone].base,
+        on && ["ring-2 ring-offset-1", TONE[tone].on],
       )}
     >
       {children}

@@ -41,3 +41,9 @@ Blocked by: 01
 ### 2026-11-29 옮기다 찾은 동작 문제 (고치지 않음)
 
 - 두 패널의 sticky 제목(`원고`, `자막 N장`)이 스크롤하지 않은 상태에서도 첫 줄 윗부분을 20px쯤 가린다. `-mt-5 pt-5`로 패널 padding을 덮으려는 의도인데, Chrome에서 sticky 요소가 패널 padding 안쪽(`top: 0` = padding 끝)에 붙어 제자리보다 20px 아래로 내려온다. 01 전 코드에서도 같다. 색과 상관없어 따로 다룬다.
+
+### 2026-11-29 code-review 뒤 (`fix/design-system-review`)
+
+- 칩 톤 이름을 색(`amber`·`neutral`)에서 뜻(`warning`·`muted`)으로 바꾸고, 톤별 class를 `TONE` map 하나에 모았다.
+- 상세 목록의 "원고에서 보기" 행은 `Button`으로 바꾸지 않고 네이티브 `<button>`으로 둔다. 단추 모양이 아니라 목록 행이다 — 여러 줄(문단 맥락 `line-clamp-2`), 말줄임, 톤 배경과 테두리, 왼쪽 정렬을 가진다. `Button`으로 바꾸면 고정 높이, `whitespace-nowrap`, 가운데 정렬, 글자 크기·굵기를 거의 다 `className`으로 덮어써야 해서 칩·큰 단추에서 없앤 덮어쓰기를 다시 만든다. Tab으로 오면 브라우저 초점 외곽선이 `globals.css`의 `outline-ring/50` 색으로 보인다(브라우저에서 확인).
+- 결과 화면의 큰 단추(헤더 미리보기·받기, 안내 화면 다른 파일 올리기, 드롭존 파일 고르기 표시)는 `_components/big-button.tsx`의 `BigButton`·`bigButtonClass`로 모았다.
