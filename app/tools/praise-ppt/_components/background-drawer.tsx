@@ -24,9 +24,11 @@ export type BackgroundTarget =
   | { scope: "song"; title: string; hasSongBackground: boolean; onResetToCommon: () => void };
 
 /**
- * 배경 서랍(09). 루트는 서랍이 열렸을 때만 그린다. 콜백은 열린 범위에 묶여 있다.
+ * 배경 서랍(09). 루트는 닫은 뒤에도 마지막 범위로 남겨 두어 닫히는 동안 내용이 비지 않게 한다.
+ * 콜백은 열린 범위에 묶여 있다.
  */
 export type BackgroundDrawerProps = {
+  open: boolean;
   target: BackgroundTarget;
   /** 그 범위에 지금 적용된 배경. 곡 범위에서 곡별 배경이 없으면 공통 배경이다 */
   background: Background;
@@ -36,7 +38,7 @@ export type BackgroundDrawerProps = {
   onClose: () => void;
 };
 
-export function BackgroundDrawer({ target, background, onChange, onClose }: BackgroundDrawerProps) {
+export function BackgroundDrawer({ open, target, background, onChange, onClose }: BackgroundDrawerProps) {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const isSong = target.scope === "song";
@@ -60,12 +62,11 @@ export function BackgroundDrawer({ target, background, onChange, onClose }: Back
   }
 
   return (
-    // 그려질 때가 곧 열릴 때다. 닫기는 루트가 이 컴포넌트를 빼는 것이고, 초점은 Base UI가 연
-    // 단추로 돌려준다
+    // 닫으면 Base UI가 닫힘 움직임을 낸 뒤 초점을 연 단추로 돌려준다
     <Sheet
-      open
-      onOpenChange={(open) => {
-        if (!open) onClose();
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
       }}
     >
       <ClosableSheetContent side="right" className="w-full gap-0 sm:max-w-md">
