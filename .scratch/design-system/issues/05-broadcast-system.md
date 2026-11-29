@@ -40,3 +40,7 @@ Blocked by: 01
   - 장비 그림 대화상자: 겉 판은 흰데 그 안의 탭·그림 판·단자 단추는 검고, 그 사이 안내 글(`#a3a3a3`)과 설명(`#6e6e6e`)이 흰 바탕 위에 흐린 회색으로 나와 읽기 어렵다. 이 티켓 전에는 대화상자 전체가 anatomy-page라 다크에서 통째로 어두웠으니, 겉 판을 사이트 토큰으로 바꾼 뒤 섞임이 더 드러난다.
   - 신호 흐름도: 그림 판이 검고, 그 위 탭 글자가 흰 바탕에 흐리게 나온다.
   - 고치는 길은 둘이다. 두 CSS의 다크 블록을 지우거나, `iso.css`가 이미 아는 `data-theme="light"`를 `.iso` 요소에 주는 것이다(`.iso:not([data-theme="light"])`). 신호 흐름도 쪽은 같은 장치가 있는지 확인해야 한다. 어느 쪽이든 ADR 0001의 제외 영역을 건드리므로 integration branch에서 정한다.
+
+### 2026-11-29 integration branch에서 정한 것
+
+- 사람이 정했다: 그림 안쪽도 라이트로 고정한다. `anatomy/iso.css`와 `signal-flow.css`의 `@media (prefers-color-scheme: dark)` 블록을 지웠다. `iso.css`의 `data-theme="dark"` 블록은 남겼다(명시적으로 고를 때만 켜진다). 제외 영역 안을 손댄 유일한 예외다.
