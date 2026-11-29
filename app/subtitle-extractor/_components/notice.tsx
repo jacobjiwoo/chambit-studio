@@ -2,9 +2,8 @@
 
 import { SearchIcon, XIcon, type LucideIcon } from "lucide-react";
 
-import { Button } from "@/app/_components/ui/button";
-
 import type { Guidance, Tone } from "../_lib/guidance";
+import { BigButton } from "./big-button";
 import { TitleBar } from "./header";
 
 /**
@@ -80,9 +79,9 @@ export function Notice({
           <p className="mt-5 truncate font-mono text-xs text-muted-foreground">{file}</p>
 
           {/* 거부든 빈 결과든 여기서 다시 올릴 수 있다 — 새로고침이 필요 없다 */}
-          <Button size="lg" onClick={onBack} className="mt-2 h-11 w-full text-base font-bold">
+          <BigButton onClick={onBack} className="mt-2 w-full">
             다른 파일 올리기
-          </Button>
+          </BigButton>
         </div>
       </div>
     </div>

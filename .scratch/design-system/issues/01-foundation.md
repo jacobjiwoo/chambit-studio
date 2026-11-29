@@ -46,3 +46,8 @@ Blocked by: —
 - lint 예외는 필요 없었다.
 - `signal-flow.css`와 `anatomy/iso.css`에 `prefers-color-scheme: dark` 블록이 남아 OS 다크 모드에서 그림 안쪽만 어두워진다. 제외 영역이라 05에서 다룰지 정한다.
 - 사람이 볼 것: Mac에서 한글이 Apple SD Gothic Neo로 나오는지, 데스크톱 헤더·푸터의 전체 모양.
+
+### 2026-11-29 code-review 뒤 (`fix/design-system-review`)
+
+- `app/_components/ui/badge.tsx`를 지웠다. 02의 칩은 누르는 단추라 `Button`을 썼고, 그 밖에 import하는 곳이 없었다. "미리 올리지 않는다"를 따라 쓰는 곳이 생길 때 `pnpm shadcn add badge`로 받는다(받은 파일은 고치지 않는다).
+- 생성 파일 `ui/dialog.tsx`·`ui/sheet.tsx`의 기본 닫기 단추는 스크린 리더 이름이 영어 `Close`다. 생성 파일은 두고, 기본 닫기 단추를 쓰는 찬양 PPT의 `_components/closable.tsx`(`ClosableDialogContent`·`ClosableSheetContent`)에서 "닫기"로 단다. 다른 라우트가 기본 닫기 단추를 쓰게 되면 그 감싸개를 공통 조상으로 올린다.

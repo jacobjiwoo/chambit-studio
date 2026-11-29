@@ -1,7 +1,6 @@
 import { Button } from "@/app/_components/ui/button";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -12,13 +11,15 @@ import type { Background } from "../_lib/background";
 import { countUsedSlides } from "../_lib/plan";
 import { appliedBackground, type SetlistEntry } from "../_lib/setlist";
 import type { Song } from "../_lib/song";
+import { ClosableDialogContent } from "./closable";
 import { SlideThumb } from "./slide-thumb";
 
 /**
- * 슬라이드 편집 서랍(08). 루트는 서랍이 열려 있고 곡을 찾았을 때만 그린다. 콜백은 이 곡에
- * 묶여 있다.
+ * 슬라이드 편집 서랍(08). 루트는 곡을 찾았을 때만 그리고, 닫은 뒤에도 마지막 곡으로 남겨 두어
+ * 닫히는 동안 내용이 비지 않게 한다. 콜백은 이 곡에 묶여 있다.
  */
 export type SlideEditorProps = {
+  open: boolean;
   song: Song;
   entry: SetlistEntry;
   commonBackground: Background;
@@ -30,6 +31,7 @@ export type SlideEditorProps = {
 };
 
 export function SlideEditor({
+  open,
   song,
   entry,
   commonBackground,
@@ -43,15 +45,14 @@ export function SlideEditor({
   const background = appliedBackground(entry, commonBackground);
 
   return (
-    // 그려질 때가 곧 열릴 때다. 닫기는 루트가 이 컴포넌트를 빼는 것이고, 초점은 Base UI가 연
-    // 단추로 돌려준다
+    // 닫으면 Base UI가 닫힘 움직임을 낸 뒤 초점을 연 단추로 돌려준다
     <Dialog
-      open
-      onOpenChange={(open) => {
-        if (!open) onClose();
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
       }}
     >
-      <DialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 p-0 sm:max-w-3xl">
+      <ClosableDialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 p-0 sm:max-w-3xl">
         <DialogHeader className="border-b border-border p-4 pr-12">
           <DialogTitle>{song.title}</DialogTitle>
           <DialogDescription>사용할 슬라이드를 골라주세요 · 전체 {total}장</DialogDescription>
@@ -99,7 +100,7 @@ export function SlideEditor({
             완료
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </ClosableDialogContent>
     </Dialog>
   );
 }

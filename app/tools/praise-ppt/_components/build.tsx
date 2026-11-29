@@ -2,16 +2,11 @@ import { useState } from "react";
 import { DownloadIcon, LoaderCircleIcon } from "lucide-react";
 
 import { Button } from "@/app/_components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/app/_components/ui/dialog";
+import { Dialog, DialogFooter, DialogHeader, DialogTitle } from "@/app/_components/ui/dialog";
 
 import type { Plan } from "../_lib/plan";
 import { pptxFileName, writePptx } from "../_lib/pptx";
+import { ClosableDialogContent } from "./closable";
 
 /**
  * 만들기 버튼과 만들기 창(10). 창의 상태(진행 중·성공·실패)와 `.pptx` 쓰기 모듈은 10이 이
@@ -27,17 +22,18 @@ export type BuildProps = {
   plan: Plan;
 };
 
-/** 만들기 창의 상태. `null`이면 창이 닫혀 있다. */
+/** 만들기 창의 상태. 닫은 뒤에도 남겨 두어 닫히는 동안 내용이 비지 않게 한다. */
 type BuildState =
   | { kind: "progress" }
   | { kind: "success"; blob: Blob; fileName: string; songCount: number; slideCount: number }
-  | { kind: "error"; message: string }
-  | null;
+  | { kind: "error"; message: string };
 
 export function Build({ songCount, plan }: BuildProps) {
-  const [state, setState] = useState<BuildState>(null);
+  const [state, setState] = useState<BuildState | null>(null);
+  const [open, setOpen] = useState(false);
 
   const build = async () => {
+    setOpen(true);
     if (!plan.ok) {
       setState({ kind: "error", message: plan.error });
       return;
@@ -65,22 +61,23 @@ export function Build({ songCount, plan }: BuildProps) {
       <Button type="button" size="lg" disabled={songCount === 0} onClick={build}>
         PPT 만들기 · {songCount}곡
       </Button>
-      {state && <BuildDialog state={state} onClose={() => setState(null)} onRetry={build} />}
+      {state && <BuildDialog open={open} state={state} onClose={() => setOpen(false)} onRetry={build} />}
     </>
   );
 }
 
 /**
  * 만들기 창. 진행 중에는 닫기 버튼이 없고 Esc·바깥 클릭도 막는다. 성공·실패 창은 Esc, 바깥 클릭,
- * 닫기로 닫힌다. 그려질 때가 곧 열릴 때다 — 닫으면 `Build`가 이 컴포넌트를 빼고, 초점은 Base UI가
- * 연 단추로 돌려준다.
+ * 닫기로 닫힌다. 닫으면 Base UI가 닫힘 움직임을 낸 뒤 초점을 연 단추로 돌려준다.
  */
 function BuildDialog({
+  open,
   state,
   onClose,
   onRetry,
 }: {
-  state: NonNullable<BuildState>;
+  open: boolean;
+  state: BuildState;
   onClose: () => void;
   onRetry: () => void;
 }) {
@@ -88,16 +85,16 @@ function BuildDialog({
 
   return (
     <Dialog
-      open
+      open={open}
       // 열림 상태는 `Build`가 쥔다. 진행 중의 닫기 요청(Esc)은 무시해서 창이 그대로 남는다
-      onOpenChange={(open) => {
-        if (!open && closable) onClose();
+      onOpenChange={(next) => {
+        if (!next && closable) onClose();
       }}
       disablePointerDismissal={!closable}
     >
-      <DialogContent showCloseButton={closable} aria-busy={!closable}>
+      <ClosableDialogContent showCloseButton={closable} aria-busy={!closable}>
         {renderBody()}
-      </DialogContent>
+      </ClosableDialogContent>
     </Dialog>
   );
 

@@ -7,3 +7,8 @@ export const DEVICE_FIGURE_IDS: readonly string[] = ["영상 스위처", "PTZ �
 
 /** "생김새 보기" 버튼이 dialog를 여는 이벤트. `detail`이 장비 id다 */
 export const OPEN_DEVICE_FIGURE = "device-figure:open";
+
+/** 같은 페이지의 생김새 dialog에 그 장비를 열라고 알린다. "생김새 보기" 버튼과 그림 모아 보기 카드가 부른다 */
+export function openDeviceFigure(id: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_DEVICE_FIGURE, { detail: id }));
+}

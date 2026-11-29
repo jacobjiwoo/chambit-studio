@@ -17,7 +17,7 @@ import { SetlistOrder } from "./setlist-order";
 import { setlistActions, useSetlist } from "./setlist-state";
 import { SlideEditor } from "./slide-editor";
 
-/** 열린 서랍. 한 번에 하나만 열린다. */
+/** 마지막에 연 서랍. 한 번에 하나만 열린다. 닫은 뒤에도 남겨 두어 닫히는 동안 내용이 비지 않게 한다. */
 type Drawer =
   | { kind: "slides"; songId: number }
   | { kind: "common-background" }
@@ -36,6 +36,7 @@ export function PraisePpt() {
   const nextUploadId = useRef(-1);
   const [commonBackground, setCommonBackground] = useState<Background>(DEFAULT_BACKGROUND);
   const [drawer, setDrawer] = useState<Drawer>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const catalogById = useMemo(
     () =>
@@ -73,7 +74,11 @@ export function PraisePpt() {
     setlistActions.add(id);
   };
 
-  const closeDrawer = () => setDrawer(null);
+  const openDrawer = (next: NonNullable<Drawer>) => {
+    setDrawer(next);
+    setDrawerOpen(true);
+  };
+  const closeDrawer = () => setDrawerOpen(false);
 
   // 왼쪽에서 곡을 찾고 오른쪽에서 셋리스트를 다듬는다. 만들기 버튼은 위에 붙어 있다
   return (
@@ -107,12 +112,12 @@ export function PraisePpt() {
             commonBackgroundBar={
               <CommonBackgroundBar
                 background={commonBackground}
-                onOpen={() => setDrawer({ kind: "common-background" })}
+                onOpen={() => openDrawer({ kind: "common-background" })}
               />
             }
             onClearAll={setlistActions.clear}
-            onOpenSlideEditor={(songId) => setDrawer({ kind: "slides", songId })}
-            onOpenSongBackground={(songId) => setDrawer({ kind: "song-background", songId })}
+            onOpenSlideEditor={(songId) => openDrawer({ kind: "slides", songId })}
+            onOpenSongBackground={(songId) => openDrawer({ kind: "song-background", songId })}
           />
         </div>
       </div>
@@ -128,6 +133,7 @@ export function PraisePpt() {
       return (
         <BackgroundDrawer
           key="common"
+          open={drawerOpen}
           target={{ scope: "common" }}
           background={commonBackground}
           onChange={setCommonBackground}
@@ -147,6 +153,7 @@ export function PraisePpt() {
       return (
         <SlideEditor
           key={song.id}
+          open={drawerOpen}
           song={song}
           entry={entry}
           commonBackground={commonBackground}
@@ -166,6 +173,7 @@ export function PraisePpt() {
     return (
       <BackgroundDrawer
         key={song.id}
+        open={drawerOpen}
         target={{
           scope: "song",
           title: song.title,

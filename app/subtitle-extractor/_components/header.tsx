@@ -4,6 +4,8 @@ import { DownloadIcon } from "lucide-react";
 
 import { Button } from "@/app/_components/ui/button";
 
+import { BigButton } from "./big-button";
+
 /** 드롭존·거부 화면이 쓰는 제목만 있는 줄. */
 export function TitleBar() {
   return (
@@ -57,13 +59,13 @@ export function Header({
           자막 <b className="text-foreground">{count}장</b> 준비됨
         </span>
         {/* 높이는 받기와 같게 두되 테두리 단추라 한 단계 물러선다 */}
-        <Button variant="outline" size="lg" onClick={onPreview} className="h-11 px-4">
+        <BigButton variant="outline" onClick={onPreview}>
           미리보기
-        </Button>
-        <Button size="lg" onClick={onDownload} className="h-11 px-6 text-base font-bold">
+        </BigButton>
+        <BigButton onClick={onDownload}>
           <DownloadIcon />
           나비CG 파일 받기
-        </Button>
+        </BigButton>
       </div>
     </header>
   );

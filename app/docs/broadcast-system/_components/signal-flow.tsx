@@ -398,7 +398,7 @@ function NodeDetails({
         {node?.kind === "unknown" && <span className="sf-muted"> (끝점 미상)</span>}
       </p>
       {item && <p>{item.model || "제조사·모델 미상"}</p>}
-      {item && <DeviceFigureButton id={item.id} className="sf-link" />}
+      {item && <DeviceFigureButton id={item.id} variant="bare" className="sf-link" />}
       <p className="sf-counts">
         <span data-role="down">영향 받을 수 있음 {trace?.down.size ?? 0}곳</span>
         <span data-role="up">여기부터 확인 {trace?.up.size ?? 0}곳</span>
