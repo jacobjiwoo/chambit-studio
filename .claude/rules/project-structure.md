@@ -18,6 +18,7 @@
 | `fixtures/` | 테스트가 읽는 실제 원고 | gitignore |
 | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml` | 의존성, 스크립트 | ✓ |
 | `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `postcss.config.mjs` | 설정 | ✓ |
+| `components.json` | shadcn/ui CLI 설정. CLI가 루트에서 찾는다([components.json](https://ui.shadcn.com/docs/components-json)). alias가 생성 파일을 `app/` 안에 둔다([ADR 0002](../../docs/adr/0002-shadcn-on-base-ui.md)) | ✓ |
 | `GLOSSARY.md` | 도메인 용어집. mattpocock-skills가 루트에서 이 이름으로 찾는다 | ✓ |
 | `CLAUDE.md`, `README.md`, `.gitignore` | | ✓ |
 | `.mcp.json`, `.worktreeinclude` | Claude Code 설정. [claude-directory.md](claude-directory.md)를 따른다 | ✓ |
@@ -51,6 +52,7 @@
 - 두 번째 라우트가 쓰게 되는 순간 **가장 가까운 공통 조상**의 `_components`·`_lib`로 올린다. 독립된 도구끼리라면 `app/_components`·`app/_lib`다. 미리 올리지 않는다.
 - 조상의 private folder는 import한다. 형제, 사촌, 자식 라우트의 private folder는 import하지 않는다.
 - 라우트의 private folder는 상대 경로로 import한다. `@/` 별칭으로는 `app/_components`·`app/_lib`만 쓴다.
+- 예외: `app/_components/ui/`와 `app/_lib/utils.ts`는 shadcn CLI가 만든다. 처음부터 모든 라우트가 함께 쓰려고 들이므로 처음부터 `app/`에 둔다. 손으로 고치지 않는다 — 모양은 `app/globals.css`의 토큰으로, 동작 차이는 라우트의 `_components`에서 감싸서 낸다([ADR 0002](../../docs/adr/0002-shadcn-on-base-ui.md)).
 
 ## 테스트는 대상 파일 옆에 둔다
 

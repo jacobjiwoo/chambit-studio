@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { Trash2Icon } from "lucide-react";
+
+import { Button } from "@/app/_components/ui/button";
 
 import type { Background } from "../_lib/background";
 import type { Setlist } from "../_lib/setlist";
@@ -35,42 +38,47 @@ export function SetlistDetail({
   const songCount = setlist.length;
 
   return (
-    <section>
+    <section className="space-y-4">
       {commonBackgroundBar}
-      <header>
-        <h2>
-          이번 예배 찬양{songCount > 0 && ` · ${songCount}곡`}
-        </h2>
-        <p>
-          {songCount > 0
-            ? `총 ${slideTotal}장의 슬라이드가 PPT로 만들어집니다`
-            : "찬양을 검색해 셋리스트에 추가하세요"}
-        </p>
+      <header className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 className="font-semibold">
+            이번 예배 찬양{songCount > 0 && ` · ${songCount}곡`}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {songCount > 0
+              ? `총 ${slideTotal}장의 슬라이드가 PPT로 만들어집니다`
+              : "찬양을 검색해 셋리스트에 추가하세요"}
+          </p>
+        </div>
         {songCount > 0 && (
-          <button type="button" onClick={onClearAll}>
+          <Button type="button" variant="ghost" size="sm" onClick={onClearAll}>
+            <Trash2Icon aria-hidden />
             전체 비우기
-          </button>
+          </Button>
         )}
       </header>
 
       {songCount === 0 ? (
         <SetlistEmpty />
       ) : (
-        setlist.map((entry, order) => {
-          const song = findSong(entry.songId);
-          if (!song) return null;
-          return (
-            <SongCard
-              key={entry.songId}
-              order={order}
-              song={song}
-              entry={entry}
-              commonBackground={commonBackground}
-              onOpenSlideEditor={() => onOpenSlideEditor(entry.songId)}
-              onOpenSongBackground={() => onOpenSongBackground(entry.songId)}
-            />
-          );
-        })
+        <div className="space-y-3">
+          {setlist.map((entry, order) => {
+            const song = findSong(entry.songId);
+            if (!song) return null;
+            return (
+              <SongCard
+                key={entry.songId}
+                order={order}
+                song={song}
+                entry={entry}
+                commonBackground={commonBackground}
+                onOpenSlideEditor={() => onOpenSlideEditor(entry.songId)}
+                onOpenSongBackground={() => onOpenSongBackground(entry.songId)}
+              />
+            );
+          })}
+        </div>
       )}
     </section>
   );
@@ -85,13 +93,21 @@ const START_STEPS = [
 /** 셋리스트가 비었을 때의 3단계 시작 안내. */
 function SetlistEmpty() {
   return (
-    <div>
-      <h3>이번 주 예배, 이렇게 준비해요</h3>
-      <ol>
-        {START_STEPS.map((step) => (
-          <li key={step.title}>
-            <strong>{step.title}</strong>
-            <p>{step.description}</p>
+    <div className="rounded-xl border border-dashed border-border p-6">
+      <h3 className="font-medium">이번 주 예배, 이렇게 준비해요</h3>
+      <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+        {START_STEPS.map((step, i) => (
+          <li key={step.title} className="flex gap-3">
+            <span
+              aria-hidden
+              className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium tabular-nums"
+            >
+              {i + 1}
+            </span>
+            <div>
+              <strong className="text-sm font-medium">{step.title}</strong>
+              <p className="text-sm text-muted-foreground">{step.description}</p>
+            </div>
           </li>
         ))}
       </ol>

@@ -29,8 +29,8 @@ const LINE =
  */
 const MARKING: Record<Marking, string> = {
   plain: "",
-  dropped: "rounded bg-neutral-200 line-through decoration-neutral-500 decoration-2",
-  unknown: "underline decoration-wavy decoration-orange-500 decoration-2 underline-offset-4",
+  dropped: "rounded bg-muted-foreground/15 line-through decoration-muted-foreground decoration-2",
+  unknown: "underline decoration-wavy decoration-warning decoration-2 underline-offset-4",
 };
 
 /**
@@ -60,7 +60,7 @@ export function ScriptPane({
 
   return (
     <div className="min-h-0 overflow-y-auto px-6 py-5">
-      <p className="sticky top-0 -mt-5 bg-white pt-5 pb-2 text-xs font-semibold tracking-wide text-neutral-400">
+      <p className="sticky top-0 -mt-5 bg-background pt-5 pb-2 text-xs font-semibold tracking-wide text-muted-foreground">
         원고
       </p>
       {lines.map((line) => (
@@ -104,7 +104,7 @@ const Line = memo(function Line({
     <>
       {/* 순번 자리는 자막이 아닌 문단에도 비워 둔다 — 본문 왼쪽 끝이 들쭉날쭉하면
           한글에서 보던 원고와 다른 모습이 된다 */}
-      <span className="w-6 shrink-0 text-right font-mono text-xs text-neutral-400 tabular-nums">
+      <span className="w-6 shrink-0 text-right font-mono text-xs text-muted-foreground tabular-nums">
         {line.subtitle}
       </span>
       <span className="flex-1">
@@ -139,7 +139,7 @@ const Line = memo(function Line({
       }}
       onClick={() => onSelect(subtitle)}
       className={`${LINE} w-full text-left ${
-        active ? "bg-red-50 ring-2 ring-red-300" : "hover:bg-neutral-50"
+        active ? "bg-accent ring-2 ring-primary/30" : "hover:bg-muted/50"
       }`}
     >
       {body}

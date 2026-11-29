@@ -1,7 +1,7 @@
 /*
  * 신호 흐름도 생김새. 색·톤 위계는 anatomy skill(MIT, github.com/wheresryan22/anatomy)의
  * `kit/iso.css` 토큰 값을 따른다: 장비는 mid, 고른 장비와 경로만 lit(밝은 테마 검정, 어두운 테마
- * 흰색), 미확인은 흐린 톤과 배지. 점선은 쓰지 않는다. 테마는 사이트처럼 prefers-color-scheme을 따른다.
+ * 흰색), 미확인은 흐린 톤과 배지. 점선은 쓰지 않는다. 사이트처럼 라이트만 지원한다(ADR 0002).
  */
 .sf-figure,
 .sf-tabs,
@@ -22,26 +22,6 @@
     0 3px 3px -1.5px #0000000a;
 }
 .sf-figure { margin: 24px 0 8px; }
-@media (prefers-color-scheme: dark) {
-  .sf-figure,
-  .sf-tabs,
-  .sf-legend {
-    --sf-card: #131313;
-    --sf-text: #a3a3a3;
-    --sf-strong: #e6e6e6;
-    --sf-muted: #6e6e6e;
-    --sf-face: #1b1b1b;
-    --sf-shade: #151515;
-    --sf-hi: #d4d4d4;
-    --sf-mid: #6a6a6a;
-    --sf-lo: #3e3e3e;
-    --sf-faint: #2a2a2a;
-    --sf-lit: #ffffff;
-    --sf-lift: inset 0 1px 0 0 #ffffff0a, inset 0 0 0 1px #ffffff06, 0 0 0 1px #00000026,
-      0 1px 1px -0.5px #00000014;
-  }
-}
-
 /* 카드 틀: Fig n·제목·힌트·readout을 네 귀에 둔다. */
 .sf-plate {
   position: relative;

@@ -21,7 +21,7 @@ const components: MDXComponents = {
   h1: (props) => <h1 className="text-3xl font-bold" {...props} />,
   h2: (props) => (
     <h2
-      className="mt-12 scroll-mt-6 border-b border-neutral-200 pb-2 text-2xl font-bold"
+      className="mt-12 scroll-mt-6 border-b border-border pb-2 text-2xl font-bold"
       {...props}
     />
   ),
@@ -29,16 +29,16 @@ const components: MDXComponents = {
     <h3 className="mt-8 scroll-mt-6 text-xl font-semibold" {...props} />
   ),
   p: (props) => <p className="mt-4 leading-7" {...props} />,
-  a: (props) => <a className="text-blue-700 underline" {...props} />,
+  a: (props) => <a className="text-link underline" {...props} />,
   ul: (props) => <ul className="mt-4 list-disc space-y-1 pl-6" {...props} />,
   ol: (props) => <ol className="mt-4 list-decimal space-y-1 pl-6" {...props} />,
   blockquote: (props) => (
     <blockquote
-      className="mt-4 border-l-4 border-neutral-300 pl-4 text-neutral-600"
+      className="mt-4 border-l-4 border-border pl-4 text-muted-foreground"
       {...props}
     />
   ),
-  hr: (props) => <hr className="my-8 border-neutral-200" {...props} />,
+  hr: (props) => <hr className="my-8 border-border" {...props} />,
   table: (props) => (
     <div className="mt-4 overflow-x-auto">
       <table className="w-full border-collapse text-sm" {...props} />
@@ -46,22 +46,22 @@ const components: MDXComponents = {
   ),
   th: (props) => (
     <th
-      className="border border-neutral-300 bg-neutral-100 px-3 py-2 text-left font-semibold"
+      className="border border-border bg-muted px-3 py-2 text-left font-semibold"
       {...props}
     />
   ),
   td: (props) => (
-    <td className="border border-neutral-300 px-3 py-2 align-top" {...props} />
+    <td className="border border-border px-3 py-2 align-top" {...props} />
   ),
   code: (props) => (
     <code
-      className="rounded bg-neutral-100 px-1 py-0.5 font-mono text-[0.9em]"
+      className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em]"
       {...props}
     />
   ),
   pre: (props) => (
     <pre
-      className="mt-4 overflow-x-auto rounded-lg bg-neutral-900 p-4 text-sm text-neutral-100 [&>code]:bg-transparent [&>code]:p-0"
+      className="mt-4 overflow-x-auto rounded-lg bg-primary p-4 text-sm text-primary-foreground [&>code]:bg-transparent [&>code]:p-0"
       {...props}
     />
   ),

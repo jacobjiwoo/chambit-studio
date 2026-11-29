@@ -18,8 +18,8 @@ export function SidebarPageLink({ page }: { page: PageLink }) {
       aria-current={current ? "page" : undefined}
       className={
         current
-          ? "block rounded px-2 py-1 font-semibold text-neutral-900 bg-neutral-200"
-          : "block rounded px-2 py-1 text-neutral-600 hover:bg-neutral-100"
+          ? "block rounded-md bg-sidebar-accent px-2 py-1 font-semibold text-sidebar-accent-foreground"
+          : "block rounded-md px-2 py-1 text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
       }
     >
       {page.title}

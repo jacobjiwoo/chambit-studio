@@ -1,6 +1,9 @@
 "use client";
 
+import { FileTextIcon } from "lucide-react";
 import { useRef, useState } from "react";
+
+import { bigButtonClass } from "./big-button";
 import { TitleBar } from "./header";
 
 /**
@@ -19,7 +22,7 @@ export function DropZone({ onFile }: { onFile: (file: File) => void }) {
   const picker = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col bg-white">
+    <div className="flex h-[calc(100vh-4rem)] flex-col bg-background">
       <TitleBar />
       <div className="flex flex-1 items-center justify-center p-8">
         <button
@@ -39,23 +42,24 @@ export function DropZone({ onFile }: { onFile: (file: File) => void }) {
             const file = e.dataTransfer.files[0];
             if (file) onFile(file);
           }}
-          className={`flex w-full max-w-xl flex-col items-center rounded-3xl border-2 border-dashed px-8 py-20 transition ${
+          className={`flex w-full max-w-xl flex-col items-center rounded-3xl border-2 border-dashed px-8 py-20 transition outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
             over
-              ? "border-neutral-900 bg-neutral-50"
-              : "border-neutral-300 hover:border-neutral-400"
+              ? "border-primary bg-muted"
+              : "border-muted-foreground/40 hover:border-muted-foreground/70"
           }`}
         >
-          <span className="text-5xl">📄</span>
+          <FileTextIcon className="size-12 text-muted-foreground" strokeWidth={1.5} aria-hidden />
           <span className="mt-5 text-xl font-bold">
             한글 원고(.hwp)를 여기에 끌어다 놓으세요
           </span>
-          <span className="mt-2 text-neutral-500">
+          <span className="mt-2 text-muted-foreground">
             목사님께 받은 파일 그대로 올리시면 됩니다
           </span>
-          <span className="mt-6 rounded-xl bg-neutral-900 px-6 py-3 font-bold text-white">
+          {/* 드롭존 전체가 단추라 이것은 단추처럼 보이는 표시일 뿐이다 — 단추 안에 단추를 둘 수 없다 */}
+          <span className={bigButtonClass({ className: "mt-6" })}>
             파일 고르기
           </span>
-          <span className="mt-6 text-xs text-neutral-400">
+          <span className="mt-6 text-xs text-muted-foreground">
             원고는 이 컴퓨터 밖으로 나가지 않습니다
           </span>
         </button>

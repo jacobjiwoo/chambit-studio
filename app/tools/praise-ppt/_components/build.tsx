@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useState } from "react";
+import { DownloadIcon, LoaderCircleIcon } from "lucide-react";
+
+import { Button } from "@/app/_components/ui/button";
+import { Dialog, DialogFooter, DialogHeader, DialogTitle } from "@/app/_components/ui/dialog";
 
 import type { Plan } from "../_lib/plan";
 import { pptxFileName, writePptx } from "../_lib/pptx";
+import { ClosableDialogContent } from "./closable";
 
 /**
  * 만들기 버튼과 만들기 창(10). 창의 상태(진행 중·성공·실패)와 `.pptx` 쓰기 모듈은 10이 이
@@ -17,17 +22,18 @@ export type BuildProps = {
   plan: Plan;
 };
 
-/** 만들기 창의 상태. `null`이면 창이 닫혀 있다. */
+/** 만들기 창의 상태. 닫은 뒤에도 남겨 두어 닫히는 동안 내용이 비지 않게 한다. */
 type BuildState =
   | { kind: "progress" }
   | { kind: "success"; blob: Blob; fileName: string; songCount: number; slideCount: number }
-  | { kind: "error"; message: string }
-  | null;
+  | { kind: "error"; message: string };
 
 export function Build({ songCount, plan }: BuildProps) {
-  const [state, setState] = useState<BuildState>(null);
+  const [state, setState] = useState<BuildState | null>(null);
+  const [open, setOpen] = useState(false);
 
   const build = async () => {
+    setOpen(true);
     if (!plan.ok) {
       setState({ kind: "error", message: plan.error });
       return;
@@ -52,98 +58,99 @@ export function Build({ songCount, plan }: BuildProps) {
 
   return (
     <>
-      <button type="button" disabled={songCount === 0} onClick={build}>
+      <Button type="button" size="lg" disabled={songCount === 0} onClick={build}>
         PPT 만들기 · {songCount}곡
-      </button>
-      {state && <BuildDialog state={state} onClose={() => setState(null)} onRetry={build} />}
+      </Button>
+      {state && <BuildDialog open={open} state={state} onClose={() => setOpen(false)} onRetry={build} />}
     </>
   );
 }
 
 /**
  * 만들기 창. 진행 중에는 닫기 버튼이 없고 Esc·바깥 클릭도 막는다. 성공·실패 창은 Esc, 바깥 클릭,
- * 닫기로 닫힌다.
+ * 닫기로 닫힌다. 닫으면 Base UI가 닫힘 움직임을 낸 뒤 초점을 연 단추로 돌려준다.
  */
 function BuildDialog({
+  open,
   state,
   onClose,
   onRetry,
 }: {
-  state: NonNullable<BuildState>;
+  open: boolean;
+  state: BuildState;
   onClose: () => void;
   onRetry: () => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
   const closable = state.kind !== "progress";
 
-  useEffect(() => {
-    ref.current?.showModal();
-  }, []);
-
-  // Esc 닫기 요청은 keydown의 기본 동작이라, 진행 중에는 여기서 막는다. `cancel`만 막으면 Chrome은
-  // 두 번째 Esc에서 막지 못하게 한다
-  const onKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === "Escape" && !closable) event.preventDefault();
-  };
-
-  // 바깥(backdrop)을 누르면 target이 dialog 자신이다. 안쪽 내용은 감싼 div가 받는다
-  const onClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (event.target === event.currentTarget && closable) onClose();
-  };
-
   return (
-    <dialog
-      ref={ref}
-      className="p-0"
-      aria-busy={!closable}
-      onKeyDown={onKeyDown}
-      onCancel={(event) => {
-        if (!closable) event.preventDefault();
+    <Dialog
+      open={open}
+      // 열림 상태는 `Build`가 쥔다. 진행 중의 닫기 요청(Esc)은 무시해서 창이 그대로 남는다
+      onOpenChange={(next) => {
+        if (!next && closable) onClose();
       }}
-      onClose={onClose}
-      onClick={onClick}
+      disablePointerDismissal={!closable}
     >
-      <div className="p-4">{renderBody()}</div>
-    </dialog>
+      <ClosableDialogContent showCloseButton={closable} aria-busy={!closable}>
+        {renderBody()}
+      </ClosableDialogContent>
+    </Dialog>
   );
 
   function renderBody() {
     switch (state.kind) {
       case "progress":
-        return <p role="status">PPT를 만드는 중…</p>;
+        return (
+          <div role="status" className="flex items-center gap-3 py-2">
+            <LoaderCircleIcon aria-hidden className="size-5 animate-spin text-muted-foreground" />
+            <DialogTitle>PPT를 만드는 중…</DialogTitle>
+          </div>
+        );
       case "success":
         return (
           <>
-            <h2>PPT를 만들었어요</h2>
-            <dl>
-              <dt>파일 이름</dt>
-              <dd>{state.fileName}</dd>
-              <dt>곡 수</dt>
+            <DialogHeader>
+              <DialogTitle>PPT를 만들었어요</DialogTitle>
+            </DialogHeader>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
+              <dt className="text-muted-foreground">파일 이름</dt>
+              <dd className="break-all">{state.fileName}</dd>
+              <dt className="text-muted-foreground">곡 수</dt>
               <dd>{state.songCount}곡</dd>
-              <dt>슬라이드 수</dt>
+              <dt className="text-muted-foreground">슬라이드 수</dt>
               <dd>{state.slideCount}장</dd>
-              <dt>크기</dt>
+              <dt className="text-muted-foreground">크기</dt>
               <dd>{(state.blob.size / 1024 / 1024).toFixed(2)} MB</dd>
             </dl>
-            <button type="button" onClick={onClose}>
-              새로 만들기
-            </button>
-            <button type="button" onClick={() => download(state.blob, state.fileName)}>
-              다운로드
-            </button>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={onClose}>
+                새로 만들기
+              </Button>
+              <Button type="button" onClick={() => download(state.blob, state.fileName)}>
+                <DownloadIcon aria-hidden />
+                다운로드
+              </Button>
+            </DialogFooter>
           </>
         );
       case "error":
         return (
           <>
-            <h2>PPT를 만들지 못했어요</h2>
-            <p role="alert">{state.message}</p>
-            <button type="button" onClick={onClose}>
-              닫기
-            </button>
-            <button type="button" onClick={onRetry}>
-              다시 시도
-            </button>
+            <DialogHeader>
+              <DialogTitle>PPT를 만들지 못했어요</DialogTitle>
+            </DialogHeader>
+            <p role="alert" className="break-all text-destructive">
+              {state.message}
+            </p>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={onClose}>
+                닫기
+              </Button>
+              <Button type="button" onClick={onRetry}>
+                다시 시도
+              </Button>
+            </DialogFooter>
           </>
         );
     }

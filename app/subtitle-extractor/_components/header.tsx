@@ -1,9 +1,15 @@
 "use client";
 
+import { DownloadIcon } from "lucide-react";
+
+import { Button } from "@/app/_components/ui/button";
+
+import { BigButton } from "./big-button";
+
 /** 드롭존·거부 화면이 쓰는 제목만 있는 줄. */
 export function TitleBar() {
   return (
-    <header className="shrink-0 border-b border-neutral-200 px-6 py-3.5">
+    <header className="shrink-0 border-b border-border px-6 py-3.5">
       <h1 className="font-semibold">설교 자막 추출기</h1>
     </header>
   );
@@ -35,33 +41,31 @@ export function Header({
   onDownload: () => void;
 }) {
   return (
-    <header className="flex shrink-0 items-center justify-between border-b border-neutral-200 px-6 py-3.5">
+    <header className="flex shrink-0 items-center justify-between border-b border-border px-6 py-3.5">
       <div className="flex min-w-0 items-baseline gap-3">
         <h1 className="shrink-0 font-semibold">설교 자막 추출기</h1>
-        <span className="truncate font-mono text-xs text-neutral-400">{filename}</span>
-        <button
+        <span className="truncate font-mono text-xs text-muted-foreground">{filename}</span>
+        <Button
+          variant="link"
+          size="xs"
           onClick={onBack}
-          className="shrink-0 text-xs text-neutral-400 underline underline-offset-2 hover:text-neutral-700"
+          className="h-auto p-0 text-muted-foreground underline underline-offset-2 hover:text-foreground"
         >
           다른 파일
-        </button>
+        </Button>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        <span className="text-sm text-neutral-500">
-          자막 <b className="text-neutral-900">{count}장</b> 준비됨
+        <span className="text-sm text-muted-foreground">
+          자막 <b className="text-foreground">{count}장</b> 준비됨
         </span>
-        <button
-          onClick={onPreview}
-          className="rounded-xl px-4 py-3 text-sm font-medium text-neutral-600 ring-1 ring-neutral-300 transition hover:bg-neutral-100 hover:text-neutral-900"
-        >
+        {/* 높이는 받기와 같게 두되 테두리 단추라 한 단계 물러선다 */}
+        <BigButton variant="outline" onClick={onPreview}>
           미리보기
-        </button>
-        <button
-          onClick={onDownload}
-          className="rounded-xl bg-neutral-900 px-6 py-3 font-bold text-white shadow-sm transition hover:bg-neutral-700"
-        >
-          ⤓ 나비CG 파일 받기
-        </button>
+        </BigButton>
+        <BigButton onClick={onDownload}>
+          <DownloadIcon />
+          나비CG 파일 받기
+        </BigButton>
       </div>
     </header>
   );

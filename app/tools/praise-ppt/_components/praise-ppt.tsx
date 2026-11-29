@@ -17,7 +17,7 @@ import { SetlistOrder } from "./setlist-order";
 import { setlistActions, useSetlist } from "./setlist-state";
 import { SlideEditor } from "./slide-editor";
 
-/** 열린 서랍. 한 번에 하나만 열린다. */
+/** 마지막에 연 서랍. 한 번에 하나만 열린다. 닫은 뒤에도 남겨 두어 닫히는 동안 내용이 비지 않게 한다. */
 type Drawer =
   | { kind: "slides"; songId: number }
   | { kind: "common-background" }
@@ -36,6 +36,7 @@ export function PraisePpt() {
   const nextUploadId = useRef(-1);
   const [commonBackground, setCommonBackground] = useState<Background>(DEFAULT_BACKGROUND);
   const [drawer, setDrawer] = useState<Drawer>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const catalogById = useMemo(
     () =>
@@ -73,19 +74,24 @@ export function PraisePpt() {
     setlistActions.add(id);
   };
 
-  const closeDrawer = () => setDrawer(null);
+  const openDrawer = (next: NonNullable<Drawer>) => {
+    setDrawer(next);
+    setDrawerOpen(true);
+  };
+  const closeDrawer = () => setDrawerOpen(false);
 
-  // 디자인 시스템이 생기기 전까지 쓰는 임시 레이아웃. 왼쪽에서 곡을 찾고 오른쪽에서 셋리스트를
-  // 다듬는다. preflight가 지운 버튼·입력란 테두리만 이 안에서 되살린다
+  // 왼쪽에서 곡을 찾고 오른쪽에서 셋리스트를 다듬는다. 만들기 버튼은 위에 붙어 있다
   return (
-    <main className="flex flex-1 flex-col [&_button:disabled]:opacity-40 [&_button]:rounded [&_button]:border [&_button]:border-neutral-300 [&_button]:px-2 [&_button]:py-0.5 [&_h2]:font-semibold [&_input[type=search]]:w-full [&_input[type=search]]:rounded [&_input[type=search]]:border [&_input[type=search]]:border-neutral-300 [&_input[type=search]]:px-3 [&_input[type=search]]:py-2">
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-neutral-200 bg-white px-6 py-3">
-        <h1 className="text-lg font-bold">찬양 PPT</h1>
-        <Build songCount={setlist.length} plan={plan} />
+    <main className="flex flex-1 flex-col bg-muted/50">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+          <h1 className="text-lg font-bold">찬양 PPT</h1>
+          <Build songCount={setlist.length} plan={plan} />
+        </div>
       </header>
 
-      <div className="grid flex-1 gap-8 px-6 py-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <aside className="space-y-8 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
+      <div className="mx-auto grid w-full max-w-6xl flex-1 gap-8 px-4 py-6 md:px-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <aside className="space-y-8 rounded-xl border border-border bg-card p-4 text-card-foreground lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
           <Search catalog={catalog} isInSetlist={isInSetlist} onToggleSong={setlistActions.toggle} />
           <PptUpload onAddSong={addUploadedSong} />
         </aside>
@@ -106,12 +112,12 @@ export function PraisePpt() {
             commonBackgroundBar={
               <CommonBackgroundBar
                 background={commonBackground}
-                onOpen={() => setDrawer({ kind: "common-background" })}
+                onOpen={() => openDrawer({ kind: "common-background" })}
               />
             }
             onClearAll={setlistActions.clear}
-            onOpenSlideEditor={(songId) => setDrawer({ kind: "slides", songId })}
-            onOpenSongBackground={(songId) => setDrawer({ kind: "song-background", songId })}
+            onOpenSlideEditor={(songId) => openDrawer({ kind: "slides", songId })}
+            onOpenSongBackground={(songId) => openDrawer({ kind: "song-background", songId })}
           />
         </div>
       </div>
@@ -127,6 +133,7 @@ export function PraisePpt() {
       return (
         <BackgroundDrawer
           key="common"
+          open={drawerOpen}
           target={{ scope: "common" }}
           background={commonBackground}
           onChange={setCommonBackground}
@@ -146,6 +153,7 @@ export function PraisePpt() {
       return (
         <SlideEditor
           key={song.id}
+          open={drawerOpen}
           song={song}
           entry={entry}
           commonBackground={commonBackground}
@@ -165,6 +173,7 @@ export function PraisePpt() {
     return (
       <BackgroundDrawer
         key={song.id}
+        open={drawerOpen}
         target={{
           scope: "song",
           title: song.title,

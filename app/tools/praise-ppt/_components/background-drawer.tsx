@@ -1,7 +1,19 @@
-import { useEffect, type ChangeEvent } from "react";
+import { useRef, type ChangeEvent } from "react";
+import { ImageUpIcon, RotateCcwIcon } from "lucide-react";
+
+import { Button } from "@/app/_components/ui/button";
+import {
+  Sheet,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/app/_components/ui/sheet";
+import { cn } from "@/app/_lib/utils";
 
 import { backgroundName, COLOR_PRESETS, isColor, type Background } from "../_lib/background";
 import { backgroundStyle } from "./background-style";
+import { ClosableSheetContent } from "./closable";
 
 /**
  * 서랍이 어느 범위로 열렸나. 곡 범위면 곡 제목, 곡별 배경 유무, "글로벌로 되돌리기"(곡별 배경
@@ -12,9 +24,11 @@ export type BackgroundTarget =
   | { scope: "song"; title: string; hasSongBackground: boolean; onResetToCommon: () => void };
 
 /**
- * 배경 서랍(09). 루트는 서랍이 열렸을 때만 그린다. 콜백은 열린 범위에 묶여 있다.
+ * 배경 서랍(09). 루트는 닫은 뒤에도 마지막 범위로 남겨 두어 닫히는 동안 내용이 비지 않게 한다.
+ * 콜백은 열린 범위에 묶여 있다.
  */
 export type BackgroundDrawerProps = {
+  open: boolean;
   target: BackgroundTarget;
   /** 그 범위에 지금 적용된 배경. 곡 범위에서 곡별 배경이 없으면 공통 배경이다 */
   background: Background;
@@ -24,14 +38,8 @@ export type BackgroundDrawerProps = {
   onClose: () => void;
 };
 
-export function BackgroundDrawer({ target, background, onChange, onClose }: BackgroundDrawerProps) {
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+export function BackgroundDrawer({ open, target, background, onChange, onClose }: BackgroundDrawerProps) {
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const isSong = target.scope === "song";
   const title = isSong ? `${target.title} 배경` : "배경 선택";
@@ -54,75 +62,91 @@ export function BackgroundDrawer({ target, background, onChange, onClose }: Back
   }
 
   return (
-    <div onClick={onClose} className="fixed inset-0 z-40 bg-black/40">
-      {/* 바깥을 누르면 닫히고 안을 누른 것은 닫기가 아니다 */}
-      <aside
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-white"
-      >
-        <header className="border-b border-neutral-200 p-4">
-          <h2>{title}</h2>
-          <p>
+    // 닫으면 Base UI가 닫힘 움직임을 낸 뒤 초점을 연 단추로 돌려준다
+    <Sheet
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+    >
+      <ClosableSheetContent side="right" className="w-full gap-0 sm:max-w-md">
+        <SheetHeader className="border-b border-border pr-12">
+          <SheetTitle>{title}</SheetTitle>
+          <SheetDescription>
             {!isSong
               ? "전체 슬라이드에 적용됩니다"
               : target.hasSongBackground
                 ? "이 곡에만 적용됩니다"
                 : "현재 글로벌 배경 사용 중 — 색을 선택하면 이 곡에만 적용됩니다"}
-          </p>
-        </header>
+          </SheetDescription>
+        </SheetHeader>
 
-        <div className="flex-1 overflow-y-auto p-4">
-          <h3>색상</h3>
-          <div className="grid grid-cols-4 gap-2">
-            {COLOR_PRESETS.map((preset) => {
-              const selected = showSelection && isColor(background, preset.value);
-              return (
-                <button
-                  key={preset.value}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => onChange({ type: "color", value: preset.value })}
-                  className={`aspect-video rounded border-2 ${selected ? "border-blue-600" : "border-neutral-300"}`}
-                  style={backgroundStyle({ type: "color", value: preset.value })}
-                >
-                  <span className="rounded bg-white/80 px-1 text-xs text-black">{preset.name}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="flex-1 space-y-6 overflow-y-auto p-4">
+          <section className="space-y-2">
+            <h3 className="font-medium">색상</h3>
+            <div className="grid grid-cols-4 gap-2">
+              {COLOR_PRESETS.map((preset) => {
+                const selected = showSelection && isColor(background, preset.value);
+                return (
+                  <button
+                    key={preset.value}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => onChange({ type: "color", value: preset.value })}
+                    className={cn(
+                      "flex aspect-video items-end justify-start rounded-md p-1 ring-1 ring-border outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                      selected && "ring-2 ring-primary ring-offset-2 ring-offset-background",
+                    )}
+                    // 프리셋 색은 PPT 배경이라 토큰이 아니다
+                    style={backgroundStyle({ type: "color", value: preset.value })}
+                  >
+                    <span className="rounded-sm bg-background/80 px-1 text-xs text-foreground">
+                      {preset.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
 
-          <h3>이미지 업로드</h3>
-          <input type="file" accept="image/*" onChange={onFile} />
+          <section className="space-y-2">
+            <h3 className="font-medium">이미지 업로드</h3>
+            <input ref={fileRef} type="file" accept="image/*" onChange={onFile} hidden />
+            <Button type="button" variant="outline" onClick={() => fileRef.current?.click()}>
+              <ImageUpIcon aria-hidden />
+              이미지 파일 고르기
+            </Button>
+          </section>
 
           {showSelection && background.type === "image" && (
-            <>
-              <h3>현재 업로드 이미지</h3>
+            <section className="space-y-2">
+              <h3 className="font-medium">현재 업로드 이미지</h3>
               <div
-                className="aspect-video w-40 rounded border-2 border-blue-600"
+                className="aspect-video w-40 rounded-md ring-2 ring-primary ring-offset-2 ring-offset-background"
                 style={backgroundStyle(background)}
               />
-            </>
+            </section>
           )}
         </div>
 
-        <footer className="flex items-center justify-between gap-2 border-t border-neutral-200 p-4">
-          <span>{showSelection ? `선택: ${backgroundName(background)}` : "적용된 곡별 배경 없음"}</span>
+        <SheetFooter className="flex-row items-center justify-between gap-2 border-t border-border">
+          <span className="text-muted-foreground">
+            {showSelection ? `선택: ${backgroundName(background)}` : "적용된 곡별 배경 없음"}
+          </span>
           <div className="flex gap-2">
             {isSong && target.hasSongBackground && (
-              <button type="button" onClick={target.onResetToCommon}>
+              <Button type="button" variant="outline" onClick={target.onResetToCommon}>
+                <RotateCcwIcon aria-hidden />
                 글로벌로 되돌리기
-              </button>
+              </Button>
             )}
-            <button type="button" onClick={onClose}>
+            <Button type="button" onClick={onClose}>
               완료
-            </button>
+            </Button>
           </div>
-        </footer>
-      </aside>
-    </div>
+        </SheetFooter>
+      </ClosableSheetContent>
+    </Sheet>
   );
 }
 

@@ -2,9 +2,11 @@
 
 import * as React from "react";
 
+import { Button } from "@/app/_components/ui/button";
+
 import type { ViewKey } from "../_lib/device-figure";
 import type { FigureSvgs } from "../_lib/device-figure-files";
-import { OPEN_DEVICE_FIGURE } from "../_lib/device-figure-ids";
+import { openDeviceFigure } from "../_lib/device-figure-ids";
 
 export interface GalleryItem {
   id: string;
@@ -15,7 +17,7 @@ export interface GalleryItem {
   view: { key: ViewKey; width: number; height: number; label: string };
 }
 
-/** 카드 하나. 화면에 들어오면 그림 파일을 받아 앞모습을 그린다 */
+/** 카드 하나. 화면에 들어오면 그림 파일을 받아 앞모습을 그린다. 카드 틀은 `Button`, 썸네일은 anatomy 토큰을 따른다 */
 function GalleryCard({ item }: { item: GalleryItem }) {
   const ref = React.useRef<HTMLButtonElement | null>(null);
   const [svg, setSvg] = React.useState<string | null>(null);
@@ -45,7 +47,13 @@ function GalleryCard({ item }: { item: GalleryItem }) {
 
   return (
     <li>
-      <button ref={ref} type="button" className="gallery-card" onClick={() => window.dispatchEvent(new CustomEvent(OPEN_DEVICE_FIGURE, { detail: item.id }))}>
+      <Button
+        ref={ref}
+        type="button"
+        variant="outline"
+        className="h-full w-full flex-col items-stretch justify-start gap-0.5 p-3 text-left font-normal whitespace-normal"
+        onClick={() => openDeviceFigure(item.id)}
+      >
         <span className="gallery-art" aria-busy={svg === null && !failed}>
           {svg !== null ? (
             <svg className="iso-svg" viewBox={`0 0 ${item.view.width} ${item.view.height}`} role="img" aria-label={item.view.label} focusable="false">
@@ -55,10 +63,10 @@ function GalleryCard({ item }: { item: GalleryItem }) {
             <span className="gallery-wait">{failed ? "그림을 받지 못했다" : "그림을 받는 중"}</span>
           )}
         </span>
-        <span className="gallery-name">{item.id}</span>
-        <span className="gallery-model">{item.model}</span>
-        {item.also.length > 0 ? <span className="gallery-also">같은 모델: {item.also.join(", ")}</span> : null}
-      </button>
+        <span className="text-sm font-semibold text-foreground">{item.id}</span>
+        <span className="font-mono text-xs text-muted-foreground">{item.model}</span>
+        {item.also.length > 0 ? <span className="text-xs text-muted-foreground">같은 모델: {item.also.join(", ")}</span> : null}
+      </Button>
     </li>
   );
 }
