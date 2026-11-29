@@ -70,7 +70,7 @@ const Card = memo(function Card({
         onClick={() => onSelect(subtitle)}
         className={`flex w-full gap-3 rounded-xl border p-3 text-left transition ${
           active
-            ? "border-destructive/60 bg-card ring-2 ring-destructive/20"
+            ? "border-primary/60 bg-card ring-2 ring-primary/20"
             : "border-border bg-card hover:border-ring/60"
         }`}
       >

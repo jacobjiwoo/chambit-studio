@@ -139,7 +139,7 @@ const Line = memo(function Line({
       }}
       onClick={() => onSelect(subtitle)}
       className={`${LINE} w-full text-left ${
-        active ? "bg-destructive/5 ring-2 ring-destructive/30" : "hover:bg-muted/50"
+        active ? "bg-accent ring-2 ring-primary/30" : "hover:bg-muted/50"
       }`}
     >
       {body}
